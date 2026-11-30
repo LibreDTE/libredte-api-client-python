@@ -71,7 +71,7 @@ dev = [
   "sphinxcontrib-jquery==4.1",
   "sphinxcontrib-jsmath==1.0.1",
   "sphinxcontrib-qthelp==1.0.6",
-  "sphinxcontrib-serializinghtml==1.1.9",
+  "sphinxcontrib-serializinghtml==2.0.0",
   # Build and upload to PyPI (build, twine)
   "build==1.6.1",
   "id==1.6.1",
