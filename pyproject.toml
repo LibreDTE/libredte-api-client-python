@@ -48,7 +48,7 @@ Homepage = "https://github.com/LibreDTE/libredte-api-client-python"
 # Development tools, not installed with the package: `pip install --group dev`
 dev = [
   # Lint and type checking
-  "mypy==2.4.0",
+  "mypy==2.4.1",
   "pyright==1.1.414",
   "ruff==0.16.3",
   "types-requests==2.32.4.20250913",
