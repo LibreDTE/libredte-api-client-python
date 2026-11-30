@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Pruebas de la búsqueda de un DTE real específico."""
+"""Tests of the search of a specific real DTE."""
 
 from tests.dte_facturacion.abstract_dte_facturacion import (
     AbstractDteFacturacion,
@@ -27,10 +27,10 @@ from tests.respuestas import leer_dte_emitido
 
 class TestBuscarDteReal(AbstractDteFacturacion):
 
-    """Clase de pruebas para buscar un DTE real específico."""
+    """Test class to search a specific real DTE."""
 
     def test_buscar_dte_real(self) -> None:
-        """La búsqueda entrega el DTE real solicitado."""
+        """The search returns the requested real DTE."""
         documento = self._primer_dte_emitido()
         encontrado = leer_dte_emitido(
             self.dte.get_dte_real(

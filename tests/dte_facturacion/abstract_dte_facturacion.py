@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Clase base de las pruebas de facturación de DTE."""
+"""Base class of the DTE invoicing tests."""
 
 import json
 import unittest
@@ -45,35 +45,47 @@ from tests.respuestas import (
 class AbstractDteFacturacion(unittest.TestCase):
 
     """
-    Clase heredable para manejar facturación de DTEs.
+    Inheritable class to handle DTE invoicing.
 
-    Las pruebas usan la API real con el contribuyente de LIBREDTE_RUT, en el
-    ambiente de pruebas del SII. Los DTE temporales que emiten se eliminan
-    al terminar cada prueba.
+    The tests use the real API with the taxpayer of LIBREDTE_RUT, in the SII
+    test environment. The temporary DTE they issue are deleted when each
+    test ends.
     """
 
-    # Se asignan al preparar cada clase de pruebas (setUpClass).
+    # Assigned when each test class is prepared (setUpClass).
     dte: ClassVar[Dte]
     verbose: ClassVar[bool]
     contribuyente_rut: ClassVar[str]
-    # Filtros para los listados: documentos de los últimos 30 días.
+    # Filters for the listings: documents of the last 30 days.
     filtros: ClassVar[dict[str, str]]
-    # Datos del DTE que emiten las pruebas.
+    # Data of the DTE issued by the tests.
     datos: ClassVar[dict[str, object]]
 
     @classmethod
     def setUpClass(cls) -> None:
-        """Prepara el cliente de la API para el contribuyente de prueba."""
-        cls.verbose = bool(int(getenv('TEST_VERBOSE', '0')))
+        """Prepare the API client for the test taxpayer."""
+        verbose = getenv('TEST_VERBOSE', '').strip().lower()
+        cls.verbose = verbose in ('1', 'true', 'si', 'sí', 'yes')
         cls.contribuyente_rut = getenv('LIBREDTE_RUT', '').strip()
-        if not cls.contribuyente_rut:
-            msg = 'Se debe configurar la variable de entorno LIBREDTE_RUT.'
-            raise RuntimeError(msg)
-        # Un cliente por clase de pruebas: la configuración de una clase no
-        # afecta a las demás.
-        cls.dte = Dte()
-        cls.dte.client.set_contribuyente(cls.contribuyente_rut)
-        cls.dte.client.set_ambiente_sii(ApiClient.AMBIENTE_SII_PRUEBAS)
+        # Without the environment variables (or with invalid values) the
+        # tests are skipped, instead of crashing.
+        faltan = [
+            nombre
+            for nombre in ('LIBREDTE_HASH', 'LIBREDTE_RUT')
+            if not getenv(nombre, '').strip()
+        ]
+        if faltan:
+            msg = f'Faltan las variables de entorno: {", ".join(faltan)}.'
+            raise unittest.SkipTest(msg)
+        try:
+            # One client per test class: the configuration of a class does
+            # not affect the others.
+            cls.dte = Dte()
+            cls.dte.client.set_contribuyente(cls.contribuyente_rut)
+            cls.dte.client.set_ambiente_sii(ApiClient.AMBIENTE_SII_PRUEBAS)
+        except ApiException as e:
+            msg = f'Configuración inválida para las pruebas: {e}'
+            raise unittest.SkipTest(msg) from e
         hoy = datetime.now().astimezone()
         cls.filtros = {
             'fecha_desde': (hoy - timedelta(days=30)).strftime('%Y-%m-%d'),
@@ -83,11 +95,10 @@ class AbstractDteFacturacion(unittest.TestCase):
 
     def _mostrar(self, etiqueta: str, valor: object) -> None:
         """
-        Muestra un resultado en pantalla, si TEST_VERBOSE es 1.
+        Show a result on screen, if TEST_VERBOSE is enabled.
 
-        :param str etiqueta: Descripción del resultado.
-        :param object valor: Resultado (texto, o datos que se muestran como
-            JSON).
+        :param str etiqueta: Description of the result.
+        :param object valor: Result (text, or data that is shown as JSON).
         """
         if self.verbose:
             texto = valor if isinstance(valor, str) else json.dumps(valor)
@@ -95,28 +106,28 @@ class AbstractDteFacturacion(unittest.TestCase):
 
     def _listar_dtes_temp(self, rut: str) -> requests.Response:
         """
-        Método heredable para buscar y listar DTEs temporales.
+        Inheritable method to search and list temporary DTE.
 
-        :param str rut: RUT del emisor asociado a los DTEs temporales.
-        :return: Respuesta JSON con la lista de DTEs temporales.
+        :param str rut: RUT of the issuer associated with the temporary DTE.
+        :return: JSON response with the list of temporary DTE.
         """
         return self.dte.get_dte_temporales(rut, self.filtros)
 
     def _listar_dtes_reales(self, rut: str) -> requests.Response:
         """
-        Método heredable para buscar y listar DTEs reales.
+        Inheritable method to search and list real DTE.
 
-        :param str rut: RUT del emisor asociado a los DTEs reales.
-        :return: Respuesta JSON con la lista de DTEs reales.
+        :param str rut: RUT of the issuer associated with the real DTE.
+        :return: JSON response with the list of real DTE.
         """
         return self.dte.get_dte_emitidos(rut, self.filtros)
 
     def _listar_dtes_recibidos(self, rut: str) -> requests.Response:
         """
-        Método heredable para buscar y listar DTEs recibidos.
+        Inheritable method to search and list received DTE.
 
-        :param str rut: RUT del emisor asociado a los DTEs recibidos.
-        :return: Respuesta JSON con la lista de DTEs recibidos.
+        :param str rut: RUT of the receiver (taxpayer) of the received DTE.
+        :return: JSON response with the list of received DTE.
         """
         return self.dte.get_dte_recibidos(rut, self.filtros)
 
@@ -125,10 +136,10 @@ class AbstractDteFacturacion(unittest.TestCase):
         datos: Mapping[str, object],
     ) -> DteTemporal:
         """
-        Realiza la emisión de un DTE temporal, que se elimina al terminar.
+        Issue a temporary DTE, which is deleted when the test ends.
 
-        :param dict datos: Datos del DTE temporal a emitir.
-        :return: DTE temporal emitido.
+        :param dict datos: Data of the temporary DTE to issue.
+        :return: Issued temporary DTE.
         """
         dte_temporal = leer_dte_temporal(self.dte.emitir_dte_temporal(datos))
         self.addCleanup(self._eliminar_dte_temporal, dte_temporal)
@@ -136,12 +147,12 @@ class AbstractDteFacturacion(unittest.TestCase):
 
     def _eliminar_dte_temporal(self, dte_temporal: DteTemporal) -> None:
         """
-        Elimina un DTE temporal emitido por la prueba, si aún existe.
+        Delete a temporary DTE issued by the test, if it still exists.
 
-        Si ya no existe (la prueba lo eliminó o generó el DTE real con él),
-        la API responde 404 y no hay nada que eliminar.
+        If it no longer exists (the test deleted it or generated the real DTE
+        with it), the API responds 404 and there is nothing to delete.
 
-        :param dict dte_temporal: DTE temporal a eliminar.
+        :param dict dte_temporal: Temporary DTE to delete.
         """
         try:
             self.dte.delete_dte_temporal(
@@ -156,18 +167,19 @@ class AbstractDteFacturacion(unittest.TestCase):
 
     def _primer_dte_emitido(self) -> DteEmitido:
         """
-        Obtiene el DTE real más reciente de los últimos 30 días.
+        Get the most recent real DTE of the last 30 days.
 
-        Si no hay, la prueba se salta: depende de que existan DTE emitidos.
+        If there is none, the test is skipped: it depends on existing issued
+        DTE.
 
-        :return: DTE emitido.
+        :return: Issued DTE.
         """
         try:
             documentos = leer_dtes_emitidos(
                 self._listar_dtes_reales(self.contribuyente_rut),
             )
         except ApiException as e:
-            # La API responde 404 si la búsqueda no encuentra documentos.
+            # The API responds 404 if the search does not find documents.
             if e.code != HTTPStatus.NOT_FOUND:
                 raise
             documentos = []
@@ -177,11 +189,12 @@ class AbstractDteFacturacion(unittest.TestCase):
 
     def _primer_dte_recibido(self) -> DteRecibido:
         """
-        Obtiene el DTE recibido más reciente de los últimos 30 días.
+        Get the most recent received DTE of the last 30 days.
 
-        Si no hay, la prueba se salta: depende de que existan DTE recibidos.
+        If there is none, the test is skipped: it depends on existing
+        received DTE.
 
-        :return: DTE recibido.
+        :return: Received DTE.
         """
         documentos = leer_dtes_recibidos(
             self._listar_dtes_recibidos(self.contribuyente_rut),

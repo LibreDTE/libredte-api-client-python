@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Wrapper de los recursos de cobros de la API de LibreDTE."""
+"""Wrapper for the charge resources of the LibreDTE API."""
 
 from collections.abc import Mapping
 
@@ -29,11 +29,10 @@ from . import ApiBase
 class Cobros(ApiBase):
 
     """
-    Clase para interactuar con los endpoints de cobros de la API.
+    Class to interact with the charge endpoints of the API.
 
-    Proporciona métodos para realizar operaciones relacionadas con cobros,
-    como obtener información sobre cobros específicos y realizar pagos de
-    cobros.
+    Provides methods for charge-related operations, such as getting
+    information about specific charges and paying charges.
     """
 
     def get_cobros(
@@ -42,14 +41,14 @@ class Cobros(ApiBase):
         filtros: Mapping[str, object],
     ) -> requests.Response:
         """
-        Obtiene la información de varios cobros.
+        Get the information of several charges.
 
-        Realiza una solicitud POST para buscar información sobre múltiples
-        cobros dado el identificador del emisor y filtros de los cobros.
+        Makes a POST request to look up information about multiple charges
+        given the issuer's identifier and the charge filters.
 
-        :param str emisor: Identificador del emisor de los cobros.
-        :param dict filtros: Datos de filtrado de cobros.
-        :return: Respuesta JSON con la información del cobro.
+        :param str emisor: Identifier of the issuer of the charges.
+        :param dict filtros: Charge filtering data.
+        :return: JSON response with the charge information.
         """
         url = self._ruta('/pagos/cobros/buscar', emisor)
         return self.client.post(url, data=filtros)
@@ -61,16 +60,15 @@ class Cobros(ApiBase):
         pagar_cobro: Mapping[str, object],
     ) -> requests.Response:
         """
-        Realiza el pago de un cobro.
+        Pay a charge.
 
-        Envía una solicitud POST para efectuar el pago de un cobro
-        específico, identificado por su código y el emisor, utilizando los
-        datos proporcionados para el pago.
+        Sends a POST request to pay a specific charge, identified by its
+        code and the issuer, using the data provided for the payment.
 
-        :param str codigo: Código que identifica el cobro a pagar.
-        :param str emisor: Identificador del emisor del cobro.
-        :param dict pagar_cobro: Datos del pago a realizar.
-        :return: Respuesta JSON del resultado del pago del cobro.
+        :param str codigo: Code that identifies the charge to pay.
+        :param str emisor: Identifier of the issuer of the charge.
+        :param dict pagar_cobro: Data of the payment to make.
+        :return: JSON response with the result of the charge payment.
         """
         url = self._ruta('/pagos/cobros/pagar', codigo, emisor)
         return self.client.post(url, data=pagar_cobro)
@@ -83,17 +81,19 @@ class Cobros(ApiBase):
         emisor: str | int,
     ) -> requests.Response:
         """
-        Obtiene la información de cobro asociada a un DTE temporal.
+        Get the charge information associated with a temporary DTE.
 
-        Realiza una solicitud GET para buscar información de cobro basada
-        en un DTE temporal, dado el RUT del receptor, el tipo de DTE, el
-        código del DTE temporal, y el RUT del emisor.
+        Makes a GET request to look up charge information based on a
+        temporary DTE, given the recipient's RUT, the DTE type, the code of
+        the temporary DTE and the issuer's RUT.
 
-        :param str receptor: RUT del receptor asociado al DTE temporal.
-        :param str dte: Tipo de DTE temporal.
-        :param str codigo: Código único del DTE temporal.
-        :param str emisor: RUT del emisor del DTE temporal.
-        :return: Respuesta JSON con la información de cobro del DTE temporal.
+        :param str receptor: RUT of the recipient associated with the
+            temporary DTE.
+        :param str dte: Type of the temporary DTE.
+        :param str codigo: Unique code of the temporary DTE.
+        :param str emisor: RUT of the issuer of the temporary DTE.
+        :return: JSON response with the charge information of the temporary
+            DTE.
         """
         url = self._ruta('/dte/dte_tmps/cobro', receptor, dte, codigo, emisor)
         return self.client.get(url)
@@ -105,16 +105,16 @@ class Cobros(ApiBase):
         emisor: str | int,
     ) -> requests.Response:
         """
-        Obtiene la información de cobro asociada a un DTE real específico.
+        Get the charge information associated with a specific real DTE.
 
-        Envía una solicitud GET para buscar información de cobro basada en
-        un DTE real, dado el tipo de DTE, el folio del DTE, y el RUT del
-        emisor.
+        Sends a GET request to look up charge information based on a real
+        (issued) DTE, given the DTE type, the DTE folio and the issuer's
+        RUT.
 
-        :param str dte: Tipo de DTE real.
-        :param str folio: Folio del DTE real.
-        :param str emisor: RUT del emisor del DTE real.
-        :return: Respuesta JSON con la información de cobro del DTE real.
+        :param str dte: Type of the real DTE.
+        :param str folio: Folio of the real DTE.
+        :param str emisor: RUT of the issuer of the real DTE.
+        :return: JSON response with the charge information of the real DTE.
         """
         url = self._ruta('/dte/dte_emitidos/cobro', dte, folio, emisor)
         return self.client.get(url)
@@ -125,17 +125,16 @@ class Cobros(ApiBase):
         emisor: str | int,
     ) -> requests.Response:
         """
-        Obtiene información detallada de un cobro específico.
+        Get detailed information about a specific charge.
 
-        Realiza una solicitud GET para recuperar detalles completos sobre un
-        cobro, identificado por su código y el RUT del emisor. Esta
-        información puede incluir detalles del estado del cobro, montos,
-        fechas relevantes, entre otros datos específicos del cobro
-        consultado.
+        Makes a GET request to retrieve full details about a charge,
+        identified by its code and the issuer's RUT. This information may
+        include details such as the charge status, amounts and relevant
+        dates, among other data specific to the queried charge.
 
-        :param str codigo: Código único que identifica el cobro.
-        :param str emisor: RUT del emisor asociado al cobro.
-        :return: Respuesta JSON con la información detallada del cobro.
+        :param str codigo: Unique code that identifies the charge.
+        :param str emisor: RUT of the issuer associated with the charge.
+        :return: JSON response with the detailed information of the charge.
         """
         url = self._ruta('/pagos/cobros/info', codigo, emisor)
         return self.client.get(url)

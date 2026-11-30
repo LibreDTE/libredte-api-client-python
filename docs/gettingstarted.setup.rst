@@ -1,91 +1,91 @@
-Configuración
+Configuration
 =============
 
-Autenticación en LibreDTE
--------------------------
+Authentication in LibreDTE
+--------------------------
 
-Lo más simple, y recomendado, es usar una variable de entorno con el
-`hash del usuario <https://libredte.cl/usuarios/perfil#datos:hashField>`_,
-la cual será reconocida automáticamente por el cliente:
+The simplest, and recommended, approach is to use an environment variable
+with the `user hash <https://libredte.cl/usuarios/perfil#datos:hashField>`_,
+which will be detected automatically by the client:
 
 .. code:: shell
 
-    export LIBREDTE_HASH="aquí-tu-hash-de-usuario"
+    export LIBREDTE_HASH="your-user-hash-here"
 
-Si no se desea usar una variable de entorno, al instanciar los objetos se
-deberá indicar el hash del usuario. Ejemplo:
+If you do not want to use an environment variable, you must pass the user
+hash when instantiating the objects. Example:
 
 .. code:: python
 
     import libredte
-    LIBREDTE_HASH="aquí-tu-hash-de-usuario"
+    LIBREDTE_HASH="your-user-hash-here"
     client = libredte.api_client.ApiClient(LIBREDTE_HASH)
 
-Si utilizas LibreDTE Edición Comunidad deberás además configurar la URL
-de tu servidor. Ejemplo:
+If you use LibreDTE Community Edition, you must also configure the URL
+of your server. Example:
 
 .. code:: shell
 
     export LIBREDTE_URL="https://libredte.example.com"
 
-Y si deseas hacerlo sin la variable de entorno, debes pasar la URL como
-segundo parámetro en el constructor del cliente:
+And if you want to do it without the environment variable, you must pass
+the URL as the second parameter of the client constructor:
 
 .. code:: python
 
     import libredte
-    LIBREDTE_HASH="aquí-tu-hash-de-usuario"
+    LIBREDTE_HASH="your-user-hash-here"
     LIBREDTE_URL="https://libredte.example.com"
     client = libredte.api_client.ApiClient(LIBREDTE_HASH, LIBREDTE_URL)
 
 .. note::
-  La URL debe usar HTTPS: con ``http://`` el hash del usuario viaja sin
-  cifrar, y el cliente emite un aviso (excepto para ``localhost``). Si el
-  servidor responde con una redirección (por ejemplo, de ``http://`` a
-  ``https://``), el cliente no la sigue y lanza ``ApiException`` indicando
-  la URL a la que redirige: configure esa URL.
+  The URL must use HTTPS: with ``http://`` the user hash travels
+  unencrypted, and the client emits a warning (except for ``localhost``). If
+  the server responds with a redirect (for example, from ``http://`` to
+  ``https://``), the client does not follow it and raises ``ApiException``
+  indicating the URL it redirects to: configure that URL.
 
-Contribuyente y ambiente del SII
---------------------------------
+Taxpayer and SII environment
+----------------------------
 
-El cliente también reconoce automáticamente el RUT del contribuyente con el
-que se opera y el ambiente del SII (producción o pruebas), que se envían en
-cada solicitud a la API:
+The client also automatically detects the RUT of the taxpayer it operates
+with and the SII environment (production or testing), which are sent with
+every request to the API:
 
 .. code:: shell
 
     export LIBREDTE_RUT="76192083-9"
     export LIBREDTE_AMBIENTE="pruebas"
 
-El RUT se puede indicar con o sin dígito verificador. Los valores válidos para
-el ambiente son ``0``, ``produccion``, ``prod`` o ``palena`` para producción, y
-``1``, ``pruebas``, ``test`` o ``maullin`` para pruebas, sin distinguir
-mayúsculas.
+The RUT can be given with or without its check digit. The valid values for
+the environment are ``0``, ``produccion``, ``prod`` or ``palena`` for
+production, and ``1``, ``pruebas``, ``test`` or ``maullin`` for testing,
+case-insensitive.
 
-También se pueden configurar sin variables de entorno, con los métodos del
-cliente:
+They can also be configured without environment variables, using the
+client's methods:
 
 .. code:: python
 
     client.set_contribuyente('76192083-9')
     client.set_ambiente_sii(client.AMBIENTE_SII_PRUEBAS)
 
-Tiempo de espera
-----------------
+Timeout
+-------
 
-Las solicitudes esperan como máximo 10 segundos para conectar y 300
-segundos para recibir la respuesta. Se puede cambiar al crear el cliente,
-o con ``api_timeout`` en las clases de la API (``Dte``, ``Cobros``, etc.):
+Requests wait at most 10 seconds to connect and 300 seconds to receive the
+response. This can be changed when creating the client, or with
+``api_timeout`` in the API classes (``Dte``, ``Cobros``, etc.):
 
 .. code:: python
 
     from libredte.api_client.dte import Dte
-    dte = Dte(api_timeout=(5, 60))  # 5 s para conectar, 60 s de respuesta
-    dte = Dte(api_timeout=None)     # sin límite de espera
+    dte = Dte(api_timeout=(5, 60))  # 5 s to connect, 60 s for the response
+    dte = Dte(api_timeout=None)     # no timeout
 
-Si se supera el tiempo, se lanza ``ApiException`` con el mensaje
-"Error de timeout".
+If the time is exceeded, ``ApiException`` is raised with the message
+"Error de timeout" (timeout error).
 
-Si no logra conectarse al servidor, el cliente reintenta hasta 3 veces
-(esperando 0, 1 y 2 segundos). Una solicitud que llegó al servidor no se
-reintenta, ya que operaciones como emitir un DTE no se deben repetir.
+If it cannot connect to the server, the client retries up to 3 times
+(waiting 0, 1 and 2 seconds). A request that reached the server is not
+retried, since operations such as issuing a DTE must not be repeated.

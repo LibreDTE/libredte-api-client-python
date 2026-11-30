@@ -3,8 +3,8 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-LibreDTE: Cliente de API en Python - Documentación
-==================================================
+LibreDTE: Python API Client - Documentation
+============================================
 
 .. image:: https://badge.fury.io/py/libredte.svg
     :target: https://pypi.org/project/libredte
@@ -15,7 +15,7 @@ LibreDTE: Cliente de API en Python - Documentación
 .. image:: https://img.shields.io/pypi/l/libredte.svg
     :target: https://raw.githubusercontent.com/LibreDTE/libredte-api-client-python/master/COPYING
 
-Cliente para realizar la integración con los servicios web de `LibreDTE <https://www.libredte.cl>`_ desde Python.
+Client to integrate with the `LibreDTE <https://www.libredte.cl>`_ web services from Python.
 
 .. toctree::
    :titlesonly:
@@ -31,17 +31,17 @@ Cliente para realizar la integración con los servicios web de `LibreDTE <https:
 
 
 
-Índices y tablas
+Indices and tables
 ==================
 
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
 
-Enlaces
--------
+Links
+-----
 
-- `Sitio web LibreDTE <https://www.libredte.cl>`_.
-- `Código fuente en GitHub <https://github.com/libredte/libredte-api-client-python>`_.
-- `Paquete en PyPI <https://pypi.org/project/libredte>`_.
-- `Documentación <https://api-client-python.docs.libredte.cl>`_.
+- `LibreDTE website <https://www.libredte.cl>`_.
+- `Source code on GitHub <https://github.com/libredte/libredte-api-client-python>`_.
+- `Package on PyPI <https://pypi.org/project/libredte>`_.
+- `Documentation <https://api-client-python.docs.libredte.cl>`_.

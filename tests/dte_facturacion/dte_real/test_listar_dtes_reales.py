@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Pruebas del listado de DTE reales."""
+"""Tests of the list of real DTE."""
 
 from tests.dte_facturacion.abstract_dte_facturacion import (
     AbstractDteFacturacion,
@@ -27,13 +27,13 @@ from tests.respuestas import leer_dtes_emitidos
 
 class TestListarDtesReales(AbstractDteFacturacion):
 
-    """Clase de pruebas para listar DTEs reales."""
+    """Test class to list real DTE."""
 
     def test_listar_dtes_reales(self) -> None:
         """
-        El listado solo incluye DTE del rango de fechas buscado.
+        The list only includes DTE of the searched date range.
 
-        IMPORTANTE: Se necesita tener DTE emitidos en los últimos 30 días.
+        IMPORTANT: Issued DTE of the last 30 days are needed.
         """
         self._primer_dte_emitido()
         documentos = leer_dtes_emitidos(

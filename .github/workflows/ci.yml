@@ -3,8 +3,8 @@ name: CI
 on:
   push:
     branches:
-      - master  # Ejecuta pruebas al hacer push en la rama 'master'
-  pull_request:  # Revisa los cambios antes de integrarlos
+      - master  # Runs the tests on push to the 'master' branch
+  pull_request:  # Checks the changes before merging them
 
 jobs:
   check:
@@ -19,13 +19,14 @@ jobs:
         with:
           python-version: '3.14'
 
-      # make crea el entorno (venv) con el Python instalado en el paso anterior
+      # make creates the environment (venv) with the Python installed in the
+      # previous step
       - name: Run ruff, mypy and pyright
         run: make check PYTHON=python
 
   test:
-    # Las pruebas usan la API real con los secretos del repositorio, que no
-    # están disponibles en los pull requests desde forks.
+    # The tests use the real API with the repository secrets, which are not
+    # available in pull requests from forks.
     if: >-
       github.event_name == 'push'
       || github.event.pull_request.head.repo.full_name == github.repository
@@ -34,7 +35,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ['3.14']  # Versión mínima soportada (requires-python)
+        python-version: ['3.14']  # Minimum supported version (requires-python)
 
     steps:
       - name: Check out repository code
@@ -43,13 +44,13 @@ jobs:
       - name: Setup Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}  # Configura la versión de Python desde la matriz
+          python-version: ${{ matrix.python-version }}  # Sets the Python version from the matrix
 
       - name: Display Python version
         run: python --version
 
-      # make crea el entorno (venv) con el paquete y el grupo dev de
-      # pyproject.toml, y falla si falla alguna prueba
+      # make creates the environment (venv) with the package and the dev
+      # group of pyproject.toml, and fails if any test fails
       - name: Run Python tests
         env:
           LIBREDTE_HASH: ${{ secrets.LIBREDTE_HASH }}

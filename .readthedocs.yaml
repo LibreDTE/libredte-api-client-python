@@ -11,8 +11,8 @@ build:
   tools:
     python: "3.14"
   jobs:
-    # Sphinx y su tema están en el grupo dev de pyproject.toml
-    # (--group requiere pip 25.1 o superior)
+    # Sphinx and its theme are in the dev group of pyproject.toml
+    # (--group requires pip 25.1 or later)
     post_install:
       - python -m pip install --upgrade pip
       - python -m pip install --group dev

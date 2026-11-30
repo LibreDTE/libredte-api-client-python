@@ -1,24 +1,24 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
 """
-Pruebas de la URL que arma el cliente para cada solicitud, sin red.
+Tests of the URL that the client builds for each request, without network.
 
     python tests/run.py api_client.test_url
 """
@@ -43,10 +43,10 @@ URL = 'https://libredte.invalid'
 
 class TestUrl(unittest.TestCase):
 
-    """Ruta y parámetros de la URL de las solicitudes."""
+    """Path and parameters of the URL of the requests."""
 
     def setUp(self) -> None:
-        """Prepara una respuesta exitosa, sin variables de entorno."""
+        """Prepare a successful response, without environment variables."""
         entorno = patch.dict(os.environ, {}, clear=True)
         entorno.start()
         self.addCleanup(entorno.stop)
@@ -54,14 +54,14 @@ class TestUrl(unittest.TestCase):
         self.response.status_code = 200
 
     def url_solicitada(self, request: Mock) -> ParseResult:
-        """Obtiene la URL con que se llamó a requests.request."""
+        """Get the URL that requests.request was called with."""
         url: object = request.call_args.args[1]
         if not isinstance(url, str):
             self.fail(f'La URL solicitada no es un texto: {url!r}')
         return urlparse(url)
 
     def test_filtro_vacio_se_envia(self) -> None:
-        """Un filtro con valor vacío se mantiene en la URL."""
+        """A filter with an empty value is kept in the URL."""
         with patch(REQUEST, return_value=self.response) as request:
             Dte(HASH, URL).get_dte_real(33, 1, 76192083, {'formato': ''})
         url = self.url_solicitada(request)
@@ -72,7 +72,7 @@ class TestUrl(unittest.TestCase):
         )
 
     def test_filtros_booleanos_como_1_y_0(self) -> None:
-        """Los booleanos se envían como 1 y 0: "False" es verdadero en PHP."""
+        """Booleans are sent as 1 and 0: "False" is true in PHP."""
         with patch(REQUEST, return_value=self.response) as request:
             Dte(HASH, URL).emitir_dte_real(
                 {'dte': 33},
@@ -83,7 +83,7 @@ class TestUrl(unittest.TestCase):
         self.assertEqual(query['normalizar'], ['1'])
 
     def test_valores_de_la_ruta_se_escapan(self) -> None:
-        """Un '+' de un código base64 no llega al servidor como espacio."""
+        """A '+' of a base64 code does not reach the server as a space."""
         with patch(REQUEST, return_value=self.response) as request:
             Cobros(HASH, URL).get_cobro_info('ab+c=', 76192083)
         self.assertEqual(
@@ -92,7 +92,7 @@ class TestUrl(unittest.TestCase):
         )
 
     def test_valor_que_cambia_la_ruta_se_rechaza(self) -> None:
-        """Un valor no puede llevar la solicitud a otro recurso de la API."""
+        """A value cannot take the request to another API resource."""
         dte = Dte(HASH, URL)
         for codigo in (
             '../../../../dte_emitidos/eliminar/33/10',
@@ -110,7 +110,7 @@ class TestUrl(unittest.TestCase):
                 request.assert_not_called()
 
     def test_url_base_con_barra_final(self) -> None:
-        """Una URL base terminada en '/' no genera '//' en la ruta."""
+        """A base URL ending in '/' does not produce '//' in the path."""
         with patch(REQUEST, return_value=self.response) as request:
             Dte(HASH, URL + '/').get_xml_dte_real(33, 1, 76192083)
         self.assertEqual(
@@ -119,13 +119,13 @@ class TestUrl(unittest.TestCase):
         )
 
     def test_datos_vacios_se_envian(self) -> None:
-        """Un objeto vacío se envía como {} (la API espera un objeto JSON)."""
+        """An empty object is sent as {} (the API expects a JSON object)."""
         with patch(REQUEST, return_value=self.response) as request:
             Dte(HASH, URL).get_dte_emitidos(76192083, {})
         self.assertEqual(request.call_args.kwargs['data'], '{}')
 
     def test_tasa_de_cambio_sin_fecha(self) -> None:
-        """Sin fecha, la ruta no la incluye y la API usa la fecha de hoy."""
+        """Without a date, the path omits it and the API uses today's date."""
         with patch(REQUEST, return_value=self.response) as request:
             Moneda(HASH, URL).get_moneda_cambios('CLP')
         self.assertEqual(
@@ -136,24 +136,40 @@ class TestUrl(unittest.TestCase):
 
 class TestCreateLink(unittest.TestCase):
 
-    """Enlaces a la plataforma web de LibreDTE."""
+    """Links to the LibreDTE web platform."""
 
     def setUp(self) -> None:
-        """Prepara un cliente sin variables de entorno."""
+        """Prepare a client without environment variables."""
         entorno = patch.dict(os.environ, {}, clear=True)
         entorno.start()
         self.addCleanup(entorno.stop)
         self.client = ApiClient(HASH, URL)
 
     def test_rut_con_digito_verificador(self) -> None:
-        """Acepta el RUT con dígito verificador, como set_contribuyente."""
+        """Accept the RUT with check digit, like set_contribuyente."""
         self.assertEqual(
             self.client.create_link(None, '76.192.083-9'),
             f'{URL}/dte/contribuyentes/seleccionar/76192083',
         )
 
+    def test_rut_explicito_invalido(self) -> None:
+        """An explicit invalid RUT is an error, not the client's RUT."""
+        self.client.set_contribuyente(76192083)
+        invalidos: tuple[int | str, ...] = ('', 0, False, True, '1-2-3')
+        for rut in invalidos:
+            with self.subTest(rut=rut), self.assertRaises(ApiException):
+                self.client.create_link(None, rut)
+
+    def test_sin_rut_usa_el_del_cliente(self) -> None:
+        """Without a RUT, the link uses the client's taxpayer."""
+        self.client.set_contribuyente('76192083-9')
+        self.assertEqual(
+            self.client.create_link(None),
+            f'{URL}/dte/contribuyentes/seleccionar/76192083',
+        )
+
     def test_url_base_con_barra_final(self) -> None:
-        """Una URL base terminada en '/' no genera '//' en el enlace."""
+        """A base URL ending in '/' does not produce '//' in the link."""
         client = ApiClient(HASH, URL + '/')
         self.assertEqual(
             client.create_link(None, 76192083),
@@ -161,7 +177,7 @@ class TestCreateLink(unittest.TestCase):
         )
 
     def test_recurso_en_base64_se_escapa(self) -> None:
-        """El '+' del base64 se escapa para no llegar como espacio."""
+        """The '+' of base64 is escaped so it does not arrive as a space."""
         recurso = '>>>'
         recurso_base64 = base64.b64encode(recurso.encode()).decode()
         self.assertIn('+', recurso_base64)

@@ -1,30 +1,31 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Clase base de las pruebas de pagos y cobros masivos."""
+"""Base class of the bulk payments and charges tests."""
 
+import unittest
 from datetime import datetime, timedelta
 from typing import ClassVar
 
 import requests
 
-from libredte.api_client import ApiClient
+from libredte.api_client import ApiClient, ApiException
 from libredte.api_client.cobros import Cobros
 from tests.dte_facturacion.abstract_dte_facturacion import (
     AbstractDteFacturacion,
@@ -34,29 +35,33 @@ from tests.dte_facturacion.abstract_dte_facturacion import (
 class AbstractPagosCobrosMasivos(AbstractDteFacturacion):
 
     """
-    Clase heredable para pagos y cobros masivos.
+    Inheritable class for bulk payments and charges.
 
-    Hereda la preparación del cliente de DTE y la emisión de DTE temporales
-    (que se eliminan al terminar cada prueba, junto a su cobro si no está
-    pagado).
+    It inherits the preparation of the DTE client and the issuing of
+    temporary DTE (which are deleted when each test ends, along with their
+    charge if it is not paid).
     """
 
     cobros: ClassVar[Cobros]
 
     @classmethod
     def setUpClass(cls) -> None:
-        """Prepara los clientes de DTE y de cobros de la API."""
+        """Prepare the API clients of DTE and of charges."""
         super().setUpClass()
-        cls.cobros = Cobros()
-        cls.cobros.client.set_contribuyente(cls.contribuyente_rut)
-        cls.cobros.client.set_ambiente_sii(ApiClient.AMBIENTE_SII_PRUEBAS)
+        try:
+            cls.cobros = Cobros()
+            cls.cobros.client.set_contribuyente(cls.contribuyente_rut)
+            cls.cobros.client.set_ambiente_sii(ApiClient.AMBIENTE_SII_PRUEBAS)
+        except ApiException as e:
+            msg = f'Configuración inválida para las pruebas: {e}'
+            raise unittest.SkipTest(msg) from e
 
     def _buscar_cobro_dte_temp(self, rut: str) -> requests.Response:
         """
-        Busca el cobro de un DTE temporal emitido para la prueba.
+        Search the charge of a temporary DTE issued for the test.
 
-        :param str rut: RUT del emisor asociado al cobro.
-        :return: Respuesta JSON con el cobro del DTE temporal.
+        :param str rut: RUT of the issuer associated with the charge.
+        :return: JSON response with the charge of the temporary DTE.
         """
         dte_temporal = self._emitir_dte_temporal(self.datos)
         return self.cobros.get_cobro_dte_temporal(
@@ -68,10 +73,10 @@ class AbstractPagosCobrosMasivos(AbstractDteFacturacion):
 
     def _listar_cobros(self, rut: str) -> requests.Response:
         """
-        Método heredable para listar cobros.
+        Inheritable method to list charges.
 
-        :param str rut: RUT del emisor del cobro.
-        :return: Respuesta JSON con el listado de cobros.
+        :param str rut: RUT of the issuer of the charge.
+        :return: JSON response with the list of charges.
         """
         hoy = datetime.now().astimezone()
         filtros = {

@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Pruebas del envío por correo de un DTE real."""
+"""Tests of sending a real DTE by email."""
 
 import unittest
 from os import getenv
@@ -30,14 +30,14 @@ from tests.dte_facturacion.abstract_dte_facturacion import (
 
 class TestEnviarEmailDteReal(AbstractDteFacturacion):
 
-    """Clase de pruebas para enviar por correo un DTE emitido (real)."""
+    """Test class to send an issued (real) DTE by email."""
 
-    # Correo al que se envía el DTE (variable de entorno TEST_EMAIL).
+    # Email the DTE is sent to (environment variable TEST_EMAIL).
     email: ClassVar[str]
 
     @classmethod
     def setUpClass(cls) -> None:
-        """Prepara el cliente y el correo de destino de la prueba."""
+        """Prepare the client and the destination email of the test."""
         email = getenv('TEST_EMAIL', '').strip()
         if not email:
             msg = 'Se debe configurar la variable de entorno TEST_EMAIL.'
@@ -47,10 +47,10 @@ class TestEnviarEmailDteReal(AbstractDteFacturacion):
 
     def test_enviar_email_dte_real(self) -> None:
         """
-        El DTE emitido se envía por correo a TEST_EMAIL.
+        The issued DTE is sent by email to TEST_EMAIL.
 
-        IMPORTANTE: Si el receptor del DTE no tiene correo, la API guarda
-        TEST_EMAIL como correo del receptor.
+        IMPORTANT: If the receiver of the DTE has no email, the API saves
+        TEST_EMAIL as the email of the receiver.
         """
         documento = self._primer_dte_emitido()
         dte = documento['dte']

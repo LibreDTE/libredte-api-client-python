@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Pruebas del pago de cobros de DTE temporales."""
+"""Tests of the payment of charges of temporary DTE."""
 
 from datetime import datetime
 
@@ -29,13 +29,13 @@ from tests.respuestas import leer_cobro, leer_objeto
 
 class TestPagarCobroDteTemp(AbstractPagosCobrosMasivos):
 
-    """Clase de pruebas para pagar cobros de DTEs temporales."""
+    """Test class to pay charges of temporary DTE."""
 
     def test_pagar_cobro_dte_temp(self) -> None:
         """
-        El cobro pagado queda con la fecha del pago.
+        The paid charge keeps the date of the payment.
 
-        IMPORTANTE: El cobro queda pagado en la cuenta del contribuyente.
+        IMPORTANT: The charge is left paid in the account of the taxpayer.
         """
         cobro = leer_cobro(self._buscar_cobro_dte_temp(self.contribuyente_rut))
         pago = {

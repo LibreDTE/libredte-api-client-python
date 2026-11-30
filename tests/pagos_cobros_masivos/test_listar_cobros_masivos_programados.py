@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Pruebas del listado de cobros."""
+"""Tests of the list of charges."""
 
 from tests.pagos_cobros_masivos.abstract_pagos_cobros_masivos import (
     AbstractPagosCobrosMasivos,
@@ -27,10 +27,10 @@ from tests.respuestas import leer_lista_objetos
 
 class TestListarCobrosMasivosProgramados(AbstractPagosCobrosMasivos):
 
-    """Clase de pruebas para listar cobros."""
+    """Test class to list charges."""
 
     def test_listar_cobros(self) -> None:
-        """El listado de cobros sin pagar no incluye cobros pagados."""
+        """The list of unpaid charges does not include paid charges."""
         response = self._listar_cobros(self.contribuyente_rut)
         cobros = leer_lista_objetos(response)
         for cobro in cobros:

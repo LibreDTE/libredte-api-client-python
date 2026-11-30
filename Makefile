@@ -45,8 +45,8 @@ check: lint typecheck
 tests: $(VENV_READY)
 	$(VENV)/bin/python tests/run.py
 
-# Subset run by the CI: the tests without network, and the ones of DTE
-# temporales and cobros (they do not emit real DTE nor send emails).
+# Subset run by the CI: the tests without network, and the ones of temporary
+# DTEs and charges (they do not issue real DTEs nor send emails).
 tests-readonly: $(VENV_READY)
 	$(VENV)/bin/python tests/run.py api_client.test_configuracion
 	$(VENV)/bin/python tests/run.py api_client.test_conexion

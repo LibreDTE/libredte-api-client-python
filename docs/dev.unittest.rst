@@ -1,10 +1,10 @@
-Pruebas unitarias
-=================
+Unit tests
+==========
 
 .. important::
-  Al ejecutar pruebas, deberás tener configuradas las variables de entorno necesarias en el archivo test.env. Favor de duplicar test.env-dist, cambiar su nombre a test.env y rellenar las variables necesarias.
+  When running tests, you must have the required environment variables configured in the test.env file. Please duplicate test.env-dist, rename it to test.env and fill in the required variables.
 
-Antes de empezar, debes configurar las siguientes variables de entorno, como mínimo:
+Before starting, you must configure at least the following environment variables:
 
 .. code:: shell
 
@@ -12,57 +12,65 @@ Antes de empezar, debes configurar las siguientes variables de entorno, como mí
     LIBREDTE_HASH="hash-libredte"
     LIBREDTE_RUT="66666666-6"
 
-Para ejecutar las pruebas unitarias se necesita el entorno de desarrollo, con
-Python 3.14 o superior, la biblioteca y las dependencias de desarrollo
-(grupo ``dev`` de ``pyproject.toml``). El entorno se crea en la carpeta
-``venv`` con:
+If ``LIBREDTE_HASH`` or ``LIBREDTE_RUT`` is missing, or the configuration is
+invalid (for example, a malformed hash or an invalid ``LIBREDTE_AMBIENTE``),
+the integration tests are skipped (they appear as *skipped*) instead of
+failing. The ``api_client`` tests run anyway, since they do not use the real
+API.
+
+Optionally, the ``TEST_VERBOSE`` environment variable shows the results of
+the tests on screen when set to ``1``, ``true``, ``si`` or ``yes``.
+
+Running the unit tests requires the development environment, with Python
+3.14 or later, the library and the development dependencies (``dev`` group
+in ``pyproject.toml``). The environment is created in the ``venv`` folder
+with:
 
 .. code:: shell
 
     make install-dev
 
-Para ejecutar todas las pruebas, utilizar el siguiente comando:
+To run all the tests, use the following command:
 
 .. code:: shell
 
     make tests
 
 .. warning::
-    Las pruebas usan la API real con el contribuyente configurado: emiten
-    DTE temporales y reales (en el ambiente de pruebas del SII), pagan cobros
-    y envían correos. Los DTE temporales que emiten se eliminan al terminar
-    cada prueba. Para ejecutar solo el conjunto que usa el CI, que no emite
-    DTE reales, ni paga cobros, ni envía correos, utilizar
-    ``make tests-readonly``.
+    The tests use the real API with the configured taxpayer: they issue
+    temporary and real DTE (in the SII testing environment), pay charges
+    and send emails. The temporary DTE they issue are deleted at the end of
+    each test. To run only the set used by the CI, which does not issue real
+    DTE, pay charges or send emails, use ``make tests-readonly``.
 
-O, con el entorno activado (``source venv/bin/activate``):
+Or, with the environment activated (``source venv/bin/activate``):
 
 .. code:: shell
 
     python3 tests/run.py
 
-También es posible ejecutar un archivo de pruebas específico, indicando el archivo a utilizar. Ejemplos:
+It is also possible to run a specific test file, indicating the file to use. Examples:
 
 .. code:: shell
 
     python3 tests/run.py dte_facturacion.dte_temp.test_emitir_dte_temp
     python3 tests/run.py pagos_cobros_masivos.test_buscar_cobro_programado
 
-Además puedes elegir una única prueba específica, utilizando la ruta completa:
+You can also choose a single specific test, using its full path:
 
 .. code:: shell
 
     python3 tests/run.py dte_facturacion.dte_temp.test_emitir_dte_temp.TestEmitirDteTemp.test_emitir_dte_temp
 
 .. important::
-    Las pruebas de ``dte_facturacion.dte_real`` usan el DTE emitido más
-    reciente de los últimos 30 días, y las de
-    ``dte_facturacion.dte_recibidos`` el DTE recibido más reciente. Si no hay,
-    esas pruebas se saltan (aparecen como *skipped*). Las que envían correos
-    se saltan si no está configurada la variable de entorno ``TEST_EMAIL``.
+    The ``dte_facturacion.dte_real`` tests use the most recent DTE issued in
+    the last 30 days, and the ``dte_facturacion.dte_recibidos`` tests the
+    most recent received DTE. If there is none, those tests are skipped
+    (they appear as *skipped*). The ones that send emails are skipped if the
+    ``TEST_EMAIL`` environment variable is not configured.
 
-Las pruebas de ``api_client`` no usan la API real ni requieren las variables
-de entorno: simulan las respuestas de la API o usan un servidor local:
+The ``api_client`` tests do not use the real API nor require the environment
+variables: they simulate the API responses or use a local server:
 
 .. code:: shell
 
@@ -71,11 +79,11 @@ de entorno: simulan las respuestas de la API o usan un servidor local:
     python3 tests/run.py api_client.test_manejo_errores
     python3 tests/run.py api_client.test_url
 
-Revisión de código
-------------------
+Code review
+-----------
 
-Antes de enviar cambios, el código debe pasar el linter (Ruff) y los
-chequeos de tipos en modo estricto (MyPy y Pyright):
+Before submitting changes, the code must pass the linter (Ruff) and the
+strict-mode type checks (MyPy and Pyright):
 
 .. code:: shell
 

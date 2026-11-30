@@ -1,24 +1,24 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
 """
-Pruebas de la configuración de la conexión de ApiClient, sin red.
+Tests of the connection configuration of ApiClient, without network.
 
     python tests/run.py api_client.test_conexion
 """
@@ -45,10 +45,10 @@ URL = 'https://libredte.invalid'
 
 class TestConexion(unittest.TestCase):
 
-    """Timeout, redirecciones y uso de HTTPS."""
+    """Timeout, redirects and use of HTTPS."""
 
     def setUp(self) -> None:
-        """Prepara una respuesta exitosa, sin variables de entorno."""
+        """Prepare a successful response, without environment variables."""
         entorno = patch.dict(os.environ, {}, clear=True)
         entorno.start()
         self.addCleanup(entorno.stop)
@@ -56,13 +56,13 @@ class TestConexion(unittest.TestCase):
         self.response.status_code = 200
 
     def test_timeout_por_defecto(self) -> None:
-        """Sin timeout, una falla de red dejaría la solicitud esperando."""
+        """Without a timeout, a network failure would hang the request."""
         with patch(REQUEST, return_value=self.response) as request:
             ApiClient(HASH, URL).get('dte/contribuyentes/info/1')
         self.assertEqual(request.call_args.kwargs['timeout'], (10, 300))
 
     def test_timeout_configurable(self) -> None:
-        """Los wrappers permiten cambiar o desactivar el timeout."""
+        """The wrappers allow changing or disabling the timeout."""
         for timeout in (5, (3, 60), None):
             with (
                 self.subTest(timeout=timeout),
@@ -72,7 +72,7 @@ class TestConexion(unittest.TestCase):
                 self.assertEqual(request.call_args.kwargs['timeout'], timeout)
 
     def test_redireccion_es_error(self) -> None:
-        """Una redirección no se sigue: un POST perdería sus datos."""
+        """A redirect is not followed: a POST would lose its data."""
         location = 'https://libredte.cl/api/dte/documentos/emitir'
         self.response.status_code = 301
         self.response.headers = {'Location': location}
@@ -86,7 +86,7 @@ class TestConexion(unittest.TestCase):
         self.assertIn(location, contexto.exception.message)
 
     def test_redireccion_sin_raise_for_status(self) -> None:
-        """Con raise_for_status=False se entrega la redirección."""
+        """With raise_for_status=False the redirect is returned."""
         self.response.status_code = 302
         self.response.headers = {'Location': f'{URL}/otra'}
         with patch(REQUEST, return_value=self.response):
@@ -94,12 +94,12 @@ class TestConexion(unittest.TestCase):
         self.assertIs(response, self.response)
 
     def test_aviso_si_la_url_no_usa_https(self) -> None:
-        """Con http:// el hash viaja sin cifrar: se avisa."""
+        """With http:// the hash travels unencrypted: a warning is issued."""
         with self.assertWarns(UserWarning):
             ApiClient(HASH, 'http://libredte.cl')
 
     def test_sin_aviso_en_https_o_servidor_local(self) -> None:
-        """HTTPS y servidores locales (desarrollo) no generan aviso."""
+        """HTTPS and local servers (development) do not produce a warning."""
         for url in (URL, 'http://localhost:8080', 'http://127.0.0.1'):
             with (
                 self.subTest(url=url),
@@ -113,9 +113,9 @@ class TestConexion(unittest.TestCase):
 
 class _Servidor(BaseHTTPRequestHandler):
 
-    """Servidor HTTP local de prueba (responde según la ruta)."""
+    """Local test HTTP server (it responds according to the path)."""
 
-    # Cabecera Cookie recibida en cada solicitud
+    # Cookie header received in each request
     cookies: ClassVar[list[str | None]] = []
 
     @override
@@ -124,10 +124,10 @@ class _Servidor(BaseHTTPRequestHandler):
         code: int | str = '-',
         size: int | str = '-',
     ) -> None:
-        """No muestra el registro de las solicitudes."""
+        """Do not show the log of the requests."""
 
     def do_GET(self) -> None:
-        """Responde JSON, después de 1 segundo si la ruta es /api/lento."""
+        """Respond with JSON, after 1 second if the path is /api/lento."""
         _Servidor.cookies.append(self.headers.get('Cookie'))
         if self.path.startswith('/api/lento'):
             time.sleep(1)
@@ -140,10 +140,10 @@ class _Servidor(BaseHTTPRequestHandler):
 
 class TestSesionReal(unittest.TestCase):
 
-    """Sesión HTTP real contra servidores locales (127.0.0.1)."""
+    """Real HTTP session against local servers (127.0.0.1)."""
 
     def setUp(self) -> None:
-        """Inicia un servidor HTTP local, sin variables de entorno."""
+        """Start a local HTTP server, without environment variables."""
         entorno = patch.dict(os.environ, {}, clear=True)
         entorno.start()
         self.addCleanup(entorno.stop)
@@ -155,7 +155,7 @@ class TestSesionReal(unittest.TestCase):
         self.url = f'http://127.0.0.1:{servidor.server_address[1]}'
 
     def test_timeout_de_lectura(self) -> None:
-        """Un servidor que no responde a tiempo es un error de timeout."""
+        """A server that does not respond in time is a timeout error."""
         client = ApiClient(HASH, self.url, timeout=(1, 0.2))
         with self.assertRaises(ApiException) as contexto:
             client.get('lento')
@@ -165,14 +165,14 @@ class TestSesionReal(unittest.TestCase):
         )
 
     def test_no_envia_cookies(self) -> None:
-        """Cada solicitud es independiente: no se reenvían cookies."""
+        """Each request is independent: cookies are not sent again."""
         client = ApiClient(HASH, self.url)
         client.get('uno')
         client.get('dos')
         self.assertEqual(_Servidor.cookies, [None, None])
 
     def test_no_repite_una_solicitud_que_llego(self) -> None:
-        """Si la solicitud llegó y se cortó, no se repite (podría emitir)."""
+        """A request that arrived and was cut is not retried (it may issue)."""
         conexiones: list[int] = []
         escucha = socket.socket()
         escucha.bind(('127.0.0.1', 0))
@@ -180,7 +180,7 @@ class TestSesionReal(unittest.TestCase):
         self.addCleanup(escucha.close)
 
         def cortar() -> None:
-            """Acepta las conexiones y las cierra sin responder."""
+            """Accept the connections and close them without responding."""
             while True:
                 try:
                     conexion, _ = escucha.accept()

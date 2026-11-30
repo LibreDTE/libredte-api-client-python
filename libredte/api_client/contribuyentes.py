@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Wrapper de los recursos de contribuyentes de la API de LibreDTE."""
+"""Wrapper for the taxpayer resources of the LibreDTE API."""
 
 import requests
 
@@ -27,22 +27,22 @@ from . import ApiBase
 class Contribuyentes(ApiBase):
 
     """
-    Clase para interactuar con los endpoints de contribuyentes de la API.
+    Class to interact with the taxpayer endpoints of the API.
 
-    Ofrece métodos para obtener información de contribuyentes específicos,
-    basándose en su RUT.
+    Provides methods to get information about specific taxpayers, based on
+    their RUT.
     """
 
     def get_contribuyente(self, rut: str | int) -> requests.Response:
         """
-        Obtiene la información de un contribuyente específico.
+        Get the information of a specific taxpayer.
 
-        Realiza una solicitud GET para buscar información sobre un
-        contribuyente dado su RUT. Esta información puede incluir datos como
-        el nombre del contribuyente, dirección, y otros detalles relevantes.
+        Makes a GET request to look up information about a taxpayer given
+        their RUT. This information may include data such as the taxpayer's
+        name, address and other relevant details.
 
-        :param str rut: RUT del contribuyente a buscar.
-        :return: Respuesta JSON con la información del contribuyente.
+        :param str rut: RUT of the taxpayer to look up.
+        :return: JSON response with the taxpayer's information.
         """
         url = self._ruta('/dte/contribuyentes/info', rut)
         return self.client.get(url)

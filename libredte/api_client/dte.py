@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Wrapper de los recursos de DTE de la API de LibreDTE."""
+"""Wrapper for the DTE resources of the LibreDTE API."""
 
 from collections.abc import Mapping
 
@@ -29,12 +29,12 @@ from . import ApiBase
 class Dte(ApiBase):
 
     """
-    Clase para interactuar con los endpoints de DTE de la API.
+    Class to interact with the DTE endpoints of the API.
 
-    Esta clase hereda de ApiBase y proporciona métodos específicos para
-    operaciones relacionadas con DTE: emitir y generar DTEs, tanto temporales
-    como reales, buscarlos, descargar su PDF y XML, y enviarlos por correo
-    electrónico.
+    This class inherits from ApiBase and provides specific methods for
+    DTE-related operations: issuing and generating DTEs, both temporary and
+    real, searching for them, downloading their PDF and XML, and sending them
+    by email.
     """
 
     def emitir_dte_temporal(
@@ -43,12 +43,12 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Realiza la emisión de un DTE temporal.
+        Issue a temporary DTE.
 
-        :param dict dte_temporal: Datos del DTE temporal a emitir.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta JSON del DTE temporal emitido.
+        :param dict dte_temporal: Data of the temporary DTE to issue.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: JSON response with the issued temporary DTE.
         """
         query = self._query(filtros)
         url = f'/dte/documentos/emitir?{query}'
@@ -63,15 +63,15 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Obtiene información de un DTE temporal específico.
+        Get information about a specific temporary DTE.
 
-        :param str receptor: RUT del receptor.
-        :param str dte: Tipo de DTE.
-        :param str codigo: Código del DTE temporal.
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta JSON con la información del DTE temporal.
+        :param str receptor: RUT of the recipient.
+        :param str dte: DTE type.
+        :param str codigo: Code of the temporary DTE.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: JSON response with the information of the temporary DTE.
         """
         query = self._query(filtros)
         ruta = self._ruta('/dte/dte_tmps/info', receptor, dte, codigo, emisor)
@@ -86,14 +86,14 @@ class Dte(ApiBase):
         emisor: str | int,
     ) -> requests.Response:
         """
-        Elimina un DTE temporal específico.
+        Delete a specific temporary DTE.
 
-        :param str receptor: RUT del receptor.
-        :param str dte: Tipo de DTE.
-        :param str codigo: Código del DTE temporal.
-        :param str emisor: RUT del emisor.
-        :return: Respuesta JSON con un boolean que retorna verdadero si se
-            eliminó el DTE temporal.
+        :param str receptor: RUT of the recipient.
+        :param str dte: DTE type.
+        :param str codigo: Code of the temporary DTE.
+        :param str emisor: RUT of the issuer.
+        :return: JSON response with a boolean that is true if the temporary
+            DTE was deleted.
         """
         url = self._ruta(
             '/dte/dte_tmps/eliminar',
@@ -110,12 +110,12 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Genera un DTE real a partir de los datos de un DTE temporal.
+        Generate a real DTE from the data of a temporary DTE.
 
-        :param dict dte_real: Datos del DTE real a generar.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta JSON del DTE real generado.
+        :param dict dte_real: Data of the real DTE to generate.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: JSON response with the generated real DTE.
         """
         query = self._query(filtros)
         url = f'/dte/documentos/generar?{query}'
@@ -129,14 +129,14 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Obtiene información de un DTE real específico.
+        Get information about a specific real DTE.
 
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE.
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta JSON con la información del DTE real.
+        :param str dte: DTE type.
+        :param str folio: DTE folio.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: JSON response with the information of the real DTE.
         """
         query = self._query(filtros)
         ruta = self._ruta('/dte/dte_emitidos/info', dte, folio, emisor)
@@ -152,14 +152,14 @@ class Dte(ApiBase):
         data_email: Mapping[str, object],
     ) -> requests.Response:
         """
-        Envía por correo electrónico un DTE temporal.
+        Send a temporary DTE by email.
 
-        :param str receptor: RUT del receptor.
-        :param str dte: Tipo de DTE.
-        :param str codigo: Código del DTE temporal.
-        :param str emisor: RUT del emisor.
-        :param dict data_email: Datos del correo electrónico a enviar.
-        :return: Respuesta JSON del resultado del envío.
+        :param str receptor: RUT of the recipient.
+        :param str dte: DTE type.
+        :param str codigo: Code of the temporary DTE.
+        :param str emisor: RUT of the issuer.
+        :param dict data_email: Data of the email to send.
+        :return: JSON response with the result of the sending.
         """
         url = self._ruta(
             '/dte/dte_tmps/enviar_email',
@@ -178,13 +178,13 @@ class Dte(ApiBase):
         data_email: Mapping[str, object],
     ) -> requests.Response:
         """
-        Envía por correo electrónico un DTE real.
+        Send a real DTE by email.
 
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE.
-        :param str emisor: RUT del emisor.
-        :param dict data_email: Datos del correo electrónico a enviar.
-        :return: Respuesta JSON del resultado del envío.
+        :param str dte: DTE type.
+        :param str folio: DTE folio.
+        :param str emisor: RUT of the issuer.
+        :param dict data_email: Data of the email to send.
+        :return: JSON response with the result of the sending.
         """
         url = self._ruta('/dte/dte_emitidos/enviar_email', dte, folio, emisor)
         return self.client.post(url, data=data_email)
@@ -197,14 +197,14 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Obtiene el PDF de un DTE real específico.
+        Get the PDF of a specific real DTE.
 
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE.
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta con el PDF del DTE real.
+        :param str dte: DTE type.
+        :param str folio: DTE folio.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: Response with the PDF of the real DTE.
         """
         query = self._query(filtros)
         ruta = self._ruta('/dte/dte_emitidos/pdf', dte, folio, emisor)
@@ -217,12 +217,12 @@ class Dte(ApiBase):
         filtros: Mapping[str, object],
     ) -> requests.Response:
         """
-        Busca DTEs emitidos por un emisor usando filtros de búsqueda.
+        Search the DTEs issued by an issuer using search filters.
 
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Filtros de búsqueda para aplicar.
-        :return: Respuesta JSON con los DTEs emitidos que coinciden con los
-            filtros.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Search filters to apply.
+        :return: JSON response with the issued DTEs that match the
+            filters.
         """
         url = self._ruta('/dte/dte_emitidos/buscar', emisor)
         return self.client.post(url, data=filtros)
@@ -235,15 +235,15 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Actualiza el estado de un DTE emitido.
+        Update the status of an issued DTE.
 
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE.
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Parámetros adicionales para la actualización de
-            estado (opcional).
-        :return: Respuesta JSON con el resultado de la actualización del
-            estado del DTE.
+        :param str dte: DTE type.
+        :param str folio: DTE folio.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Additional parameters for the status update
+            (optional).
+        :return: JSON response with the result of the DTE status
+            update.
         """
         query = self._query(filtros)
         ruta = self._ruta(
@@ -260,11 +260,11 @@ class Dte(ApiBase):
         filtros: Mapping[str, object],
     ) -> requests.Response:
         """
-        Consulta los DTEs emitidos utilizando filtros de búsqueda.
+        Query the issued DTEs using search filters.
 
-        :param dict filtros: Filtros de búsqueda para aplicar en la consulta.
-        :return: Respuesta JSON con los DTEs emitidos que coinciden con los
-            filtros.
+        :param dict filtros: Search filters to apply in the query.
+        :return: JSON response with the issued DTEs that match the
+            filters.
         """
         return self.client.post('/dte/dte_emitidos/consultar', data=filtros)
 
@@ -276,14 +276,14 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Obtiene el TED (Timbre Electrónico de DTE) de un DTE emitido.
+        Get the TED (DTE electronic stamp) of an issued DTE.
 
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE.
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta con el TED del DTE solicitado.
+        :param str dte: DTE type.
+        :param str folio: DTE folio.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: Response with the TED of the requested DTE.
         """
         query = self._query(filtros)
         ruta = self._ruta('/dte/dte_emitidos/ted', dte, folio, emisor)
@@ -296,11 +296,11 @@ class Dte(ApiBase):
         filtros: Mapping[str, object],
     ) -> requests.Response:
         """
-        Obtiene un listado de DTEs temporales.
+        Get a list of temporary DTEs.
 
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Filtros de búsqueda para aplicar.
-        :return: Respuesta JSON con la lista del DTEs temporales.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Search filters to apply.
+        :return: JSON response with the list of temporary DTEs.
         """
         url = self._ruta('/dte/dte_tmps/buscar', emisor)
         return self.client.post(url, data=filtros)
@@ -311,11 +311,11 @@ class Dte(ApiBase):
         filtros: Mapping[str, object],
     ) -> requests.Response:
         """
-        Obtiene un listado de DTEs recibidos.
+        Get a list of received DTEs.
 
-        :param str receptor: RUT del receptor.
-        :param dict filtros: Filtros de búsqueda para aplicar.
-        :return: Respuesta JSON con la lista del DTEs recibidos.
+        :param str receptor: RUT of the recipient.
+        :param dict filtros: Search filters to apply.
+        :return: JSON response with the list of received DTEs.
         """
         url = self._ruta('/dte/dte_recibidos/buscar', receptor)
         return self.client.post(url, data=filtros)
@@ -329,15 +329,15 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Obtiene el PDF de un DTE temporal específico.
+        Get the PDF of a specific temporary DTE.
 
-        :param str receptor: RUT del receptor.
-        :param str dte: Tipo de DTE.
-        :param str codigo: Código del DTE.
-        :param str emisor: RUT del emisor.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta con el PDF del DTE temporal.
+        :param str receptor: RUT of the recipient.
+        :param str dte: DTE type.
+        :param str codigo: DTE code.
+        :param str emisor: RUT of the issuer.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: Response with the PDF of the temporary DTE.
         """
         query = self._query(filtros)
         ruta = self._ruta('/dte/dte_tmps/pdf', receptor, dte, codigo, emisor)
@@ -352,13 +352,13 @@ class Dte(ApiBase):
         emisor: str | int,
     ) -> requests.Response:
         """
-        Obtiene un XML de un DTE temporal.
+        Get the XML of a temporary DTE.
 
-        :param str receptor: RUT del receptor.
-        :param str dte: Tipo de DTE.
-        :param str codigo: Código del DTE temporal.
-        :param str emisor: RUT del emisor.
-        :return: Respuesta codificada en base64 con el XML del DTE temporal.
+        :param str receptor: RUT of the recipient.
+        :param str dte: DTE type.
+        :param str codigo: Code of the temporary DTE.
+        :param str emisor: RUT of the issuer.
+        :return: Base64-encoded response with the XML of the temporary DTE.
         """
         url = self._ruta('/dte/dte_tmps/xml', receptor, dte, codigo, emisor)
         return self.client.get(url)
@@ -370,12 +370,12 @@ class Dte(ApiBase):
         emisor: str | int,
     ) -> requests.Response:
         """
-        Obtiene un XML de un DTE emitido.
+        Get the XML of an issued DTE.
 
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE emitido.
-        :param str emisor: RUT del emisor.
-        :return: Respuesta codificada en base64 con el XML del DTE emitido.
+        :param str dte: DTE type.
+        :param str folio: Folio of the issued DTE.
+        :param str emisor: RUT of the issuer.
+        :return: Base64-encoded response with the XML of the issued DTE.
         """
         url = self._ruta('/dte/dte_emitidos/xml', dte, folio, emisor)
         return self.client.get(url)
@@ -388,13 +388,13 @@ class Dte(ApiBase):
         receptor: str | int,
     ) -> requests.Response:
         """
-        Obtiene un XML de un DTE recibido.
+        Get the XML of a received DTE.
 
-        :param str emisor: RUT del emisor.
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE recibido.
-        :param str receptor: RUT del receptor.
-        :return: Respuesta codificada en base64 con el XML del DTE recibido.
+        :param str emisor: RUT of the issuer.
+        :param str dte: DTE type.
+        :param str folio: Folio of the received DTE.
+        :param str receptor: RUT of the recipient.
+        :return: Base64-encoded response with the XML of the received DTE.
         """
         url = self._ruta(
             '/dte/dte_recibidos/xml',
@@ -414,15 +414,15 @@ class Dte(ApiBase):
         filtros: Mapping[str, object] | None = None,
     ) -> requests.Response:
         """
-        Obtiene información de un DTE recibido específico.
+        Get information about a specific received DTE.
 
-        :param str emisor: RUT del emisor.
-        :param str dte: Tipo de DTE.
-        :param str folio: Folio del DTE recibido.
-        :param str receptor: RUT del receptor.
-        :param dict filtros: Parámetros adicionales para la consulta
-            (opcional).
-        :return: Respuesta JSON con la información del DTE recibido.
+        :param str emisor: RUT of the issuer.
+        :param str dte: DTE type.
+        :param str folio: Folio of the received DTE.
+        :param str receptor: RUT of the recipient.
+        :param dict filtros: Additional parameters for the query
+            (optional).
+        :return: JSON response with the information of the received DTE.
         """
         query = self._query(filtros)
         ruta = self._ruta(

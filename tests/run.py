@@ -1,28 +1,28 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
 """
-Ejecuta los casos de prueba de la biblioteca.
+Run the test cases of the library.
 
-Uso: ``python tests/run.py [caso]``, por ejemplo
-``python tests/run.py dte_facturacion.dte_temp``. Sin caso, ejecuta todas
-las pruebas de la carpeta ``tests``.
+Usage: ``python tests/run.py [case]``, for example
+``python tests/run.py dte_facturacion.dte_temp``. Without a case, it runs
+all the tests of the ``tests`` folder.
 """
 
 import argparse
@@ -40,23 +40,23 @@ sys.path.insert(0, app_dir)
 
 class _Flujo(Protocol):
 
-    """Flujo de salida que ``TextTestRunner`` entrega al resultado."""
+    """Output stream that ``TextTestRunner`` gives to the result."""
 
     def write(self, s: str, /) -> object:
-        """Escribe el texto en el flujo."""
+        """Write the text to the stream."""
         ...
 
     def flush(self) -> object:
-        """Vacía el flujo."""
+        """Flush the stream."""
         ...
 
     def writeln(self, arg: str | None = None, /) -> None:
-        """Escribe el texto en el flujo, seguido de un salto de línea."""
+        """Write the text to the stream, followed by a line break."""
         ...
 
 
-# Para los chequeadores de tipos, TextTestResult es genérico en el tipo del
-# flujo que recibe; en ejecución no lo es y no se puede parametrizar.
+# For the type checkers, TextTestResult is generic in the type of the
+# stream it receives; at runtime it is not and cannot be parameterized.
 if TYPE_CHECKING:
     _ResultadoBase = unittest.TextTestResult[_Flujo]
 else:
@@ -65,7 +65,7 @@ else:
 
 class CustomTestResult(_ResultadoBase):
 
-    """Resultado de las pruebas que muestra el detalle de las aserciones."""
+    """Test result that shows the details of the assertions."""
 
     @override
     def addFailure(
@@ -76,12 +76,12 @@ class CustomTestResult(_ResultadoBase):
             | tuple[None, None, None]
         ),
     ) -> None:
-        """Muestra el detalle de una aserción fallida y registra el fallo."""
+        """Show the details of a failed assertion and record the failure."""
         exception_type, value, _ = err
         if exception_type is AssertionError:
             self.stream.writeln(f'\nFAIL: {test.id()}')
             self.stream.writeln(f'Assertion Error: {value}')
-        # Manejo estándar para otros errores
+        # Standard handling for other errors
         super().addFailure(test, err)
 
 
@@ -115,11 +115,11 @@ runner = unittest.TextTestRunner(
     failfast=True,
     resultclass=CustomTestResult,
 )
-# El código de salida indica el resultado (0: todas pasan, 1: alguna falla),
-# para que make y el CI fallen cuando falla una prueba.
+# The exit code tells the result (0: all pass, 1: some fail), so that make
+# and the CI fail when a test fails.
 try:
     result = runner.run(suite)
 except KeyboardInterrupt:
-    # Interrumpido con Ctrl+C: código estándar de SIGINT (128 + 2).
+    # Interrupted with Ctrl+C: standard SIGINT code (128 + 2).
     sys.exit(130)
 sys.exit(0 if result.wasSuccessful() else 1)

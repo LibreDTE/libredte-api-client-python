@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Datos de los DTE que emiten las pruebas."""
+"""Data of the DTE issued by the tests."""
 
 from datetime import datetime
 from os import getenv
@@ -25,13 +25,13 @@ from os import getenv
 
 def datos_dte_temporal(rut_emisor: str) -> dict[str, object]:
     """
-    Arma los datos de una factura (DTE 33) de prueba para el SII.
+    Build the data of a test invoice (DTE 33) for the SII.
 
-    La fecha de emisión es la de hoy, o la de la variable de entorno
+    The issue date is today, or the one of the environment variable
     TEST_DTE_FACTURAR_FECHA_EMISION.
 
-    :param str rut_emisor: RUT del emisor, con dígito verificador.
-    :return: Datos del DTE para emitirlo como temporal.
+    :param str rut_emisor: RUT of the issuer, with check digit.
+    :return: Data of the DTE to issue it as a temporary DTE.
     """
     fecha_emision = getenv(
         'TEST_DTE_FACTURAR_FECHA_EMISION',
@@ -58,7 +58,7 @@ def datos_dte_temporal(rut_emisor: str) -> dict[str, object]:
         },
         'Detalle': [
             {
-                # Para ítems exentos agregar IndExe con valor 1.
+                # For exempt items add IndExe with value 1.
                 'NmbItem': 'Asesoría de LibreDTE',
                 'QtyItem': 1,
                 'PrcItem': 1000,

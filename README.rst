@@ -1,5 +1,5 @@
-LibreDTE: Cliente de API en Python
-==================================
+LibreDTE: Python API Client
+===========================
 
 .. image:: https://badge.fury.io/py/libredte.svg
     :target: https://pypi.org/project/libredte
@@ -10,31 +10,31 @@ LibreDTE: Cliente de API en Python
 .. image:: https://img.shields.io/pypi/l/libredte.svg
     :target: https://raw.githubusercontent.com/LibreDTE/libredte-api-client-python/master/COPYING
 
-Cliente para realizar la integración con los servicios web de `LibreDTE <https://www.libredte.cl>`_ desde Python.
+Client to integrate with the `LibreDTE <https://www.libredte.cl>`_ web services from Python.
 
-Revisa la `documentación <https://api-client-python.docs.libredte.cl>`_ de la biblioteca para más información, sus características y detalles de su uso.
+See the library's `documentation <https://api-client-python.docs.libredte.cl>`_ for more information, its features and usage details.
 
-Licencia
---------
-
-Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-o (a su elección) cualquier versión posterior de la misma.
-
-Este programa se distribuye con la esperanza de que sea útil, pero SIN
-GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-Public License (LGPL) para obtener una información más detallada.
-
-Debería haber recibido una copia de la GNU Lesser General Public License
-(LGPL) junto a este programa. En caso contrario, consulte
-`GNU Lesser General Public License <http://www.gnu.org/licenses/lgpl.html>`_.
-
-Enlaces
+License
 -------
 
-- `Sitio web LibreDTE <https://www.libredte.cl>`_.
-- `Código fuente en GitHub <https://github.com/libredte/libredte-api-client-python>`_.
-- `Paquete en PyPI <https://pypi.org/project/libredte>`_.
-- `Documentación <https://api-client-python.docs.libredte.cl>`_.
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License
+for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with this program. If not, see
+`<https://www.gnu.org/licenses/lgpl.html>`_.
+
+Links
+-----
+
+- `LibreDTE website <https://www.libredte.cl>`_.
+- `Source code on GitHub <https://github.com/libredte/libredte-api-client-python>`_.
+- `Package on PyPI <https://pypi.org/project/libredte>`_.
+- `Documentation <https://api-client-python.docs.libredte.cl>`_.

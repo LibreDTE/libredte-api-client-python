@@ -10,17 +10,17 @@ import sys
 from datetime import UTC, datetime
 from importlib import metadata
 
-# Agregar al PATH el código fuente del módulo libredte
+# Add the libredte module source code to the PATH
 sys.path.insert(0, os.path.abspath('..'))
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'LibreDTE: Cliente de API en Python'
+project = 'LibreDTE: Python API Client'
 project_copyright = f'2024-{datetime.now(tz=UTC).year}, LibreDTE'
 author = 'LibreDTE'
-# Versión del paquete instalado (definida solo en pyproject.toml): la
-# completa (ej. 5.0.0) y la corta (ej. 5.0)
+# Version of the installed package (defined only in pyproject.toml): the
+# full one (e.g. 5.0.0) and the short one (e.g. 5.0)
 release = metadata.version('libredte')
 version = '.'.join(release.split('.')[:2])
 
@@ -32,7 +32,7 @@ extensions = ['sphinx.ext.autodoc']
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
-language = 'es'
+language = 'en'
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output

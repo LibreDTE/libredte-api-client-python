@@ -1,27 +1,27 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
 """
-Cliente de la API de LibreDTE.
+LibreDTE API client.
 
-Incluye el cliente HTTP (:class:`ApiClient`), la excepción de la API
-(:class:`ApiException`) y la clase base de los wrappers (:class:`ApiBase`).
+Includes the HTTP client (:class:`ApiClient`), the API exception
+(:class:`ApiException`) and the base class of the wrappers (:class:`ApiBase`).
 """
 
 import base64
@@ -50,38 +50,38 @@ from urllib3.util import Retry
 class ApiClient:
 
     """
-    Cliente API para integrarse con LibreDTE.
+    API client to integrate with LibreDTE.
 
-    Esta clase proporciona funcionalidades para interactuar con los servicios
-    web de LibreDTE, permitiendo realizar operaciones GET y POST, y crear
-    enlaces a recursos de LibreDTE.
+    This class provides functionality to interact with the LibreDTE web
+    services, allowing GET and POST operations and creating links to
+    LibreDTE resources.
 
-    :ivar str url: URL base del servicio de LibreDTE.
-    :ivar requests.auth.HTTPBasicAuth http_auth: Autenticación para las
-        solicitudes HTTP.
-    :ivar bool ssl_check: Indica si se debe verificar el certificado SSL del
-        host.
-    :ivar int rut: RUT del contribuyente en LibreDTE, o None si no se
-        configuró.
-    :ivar int ambiente_sii: Ambiente del SII (producción o pruebas), o None
-        si no se configuró.
-    :ivar timeout: Tiempo máximo de espera de las solicitudes, en segundos.
-    :ivar requests.Session session: Sesión HTTP de las solicitudes (reutiliza
-        las conexiones y reintenta si no logra conectarse).
+    :ivar str url: Base URL of the LibreDTE service.
+    :ivar requests.auth.HTTPBasicAuth http_auth: Authentication for the HTTP
+        requests.
+    :ivar bool ssl_check: Whether the SSL certificate of the host must be
+        verified.
+    :ivar int rut: RUT of the taxpayer in LibreDTE, or None if it was not
+        set.
+    :ivar int ambiente_sii: SII environment (production or testing), or None
+        if it was not set.
+    :ivar timeout: Maximum waiting time of the requests, in seconds.
+    :ivar requests.Session session: HTTP session of the requests (it reuses
+        the connections and retries if it cannot connect).
     """
 
     __DEFAULT_URL = 'https://libredte.cl'
     __DEFAULT_VERSION = 'v1'
     __HASH_LENGTH = 32
-    # Servidores locales (desarrollo), donde se acepta HTTP sin aviso
+    # Local servers (development), where HTTP is accepted without warning
     __LOCAL_HOSTS = ('localhost', '127.0.0.1', '::1')
 
-    # Tiempo máximo de espera por defecto, en segundos: para conectar y para
-    # recibir la respuesta (hay operaciones lentas, como las que consultan
-    # al SII)
+    # Default maximum waiting time, in seconds: to connect and to receive
+    # the response (some operations are slow, such as the ones that query
+    # the SII)
     DEFAULT_TIMEOUT: tuple[float, float] = (10, 300)
 
-    # Reintentos si no se logra conectar al servidor (la solicitud no llegó)
+    # Retries if it cannot connect to the server (the request did not arrive)
     CONNECT_RETRIES = 3
 
     AMBIENTE_SII_PRODUCCION = 0
@@ -102,24 +102,23 @@ class ApiClient:
         timeout: float | tuple[float, float] | None = DEFAULT_TIMEOUT,
     ) -> None:
         """
-        Inicializa el cliente API con la configuración de las solicitudes.
+        Initialize the API client with the configuration of the requests.
 
-        :param str api_hash: Hash de autenticación del usuario. Si es None, se
-            intentará obtener de la variable de entorno LIBREDTE_HASH.
-        :param str url: URL base del servicio de LibreDTE. Si es None, se
-            intentará obtener de la variable de entorno LIBREDTE_URL o se
-            usará la URL por defecto.
-        :param str version: Versión de la API a utilizar. Por defecto, se
-            usa una versión predefinida.
-        :param bool raise_for_status: Si se debe lanzar una excepción
-            automáticamente para respuestas de error HTTP (y redirecciones).
-            Por defecto es True.
-        :param timeout: Tiempo máximo de espera de las solicitudes, en
-            segundos: un número, o una tupla (conexión, respuesta). Por
-            defecto es :attr:`DEFAULT_TIMEOUT`; None espera sin límite.
+        :param str api_hash: Authentication hash of the user. If None, it is
+            taken from the LIBREDTE_HASH environment variable.
+        :param str url: Base URL of the LibreDTE service. If None, it is
+            taken from the LIBREDTE_URL environment variable, or the default
+            URL is used.
+        :param str version: Version of the API to use. By default, a
+            predefined version is used.
+        :param bool raise_for_status: Whether to raise an exception
+            automatically for HTTP error responses (and redirects). Default
+            is True.
+        :param timeout: Maximum waiting time of the requests, in seconds: a
+            number, or a tuple (connect, read). Default is
+            :attr:`DEFAULT_TIMEOUT`; None waits without limit.
         :type timeout: float, tuple, optional
-        :raises ApiException: Si el hash del usuario no es válido o está
-            ausente.
+        :raises ApiException: If the user's hash is invalid or missing.
         """
         self.set_hash(api_hash)
         self.url = self.__validate_url(url)
@@ -134,25 +133,26 @@ class ApiClient:
 
     def __create_session(self) -> requests.Session:
         """
-        Crea la sesión HTTP con que se hacen las solicitudes a la API.
+        Create the HTTP session used to make the requests to the API.
 
-        La sesión reutiliza las conexiones al servidor. Si no logra
-        conectarse, reintenta hasta :attr:`CONNECT_RETRIES` veces (esperando
-        0, 1 y 2 segundos): es seguro para cualquier solicitud, ya que no
-        llegó al servidor. Si la solicitud llegó, no se reintenta, porque
-        operaciones como emitir o eliminar no se deben repetir.
+        The session reuses the connections to the server. If it cannot
+        connect, it retries up to :attr:`CONNECT_RETRIES` times (waiting 0, 1
+        and 2 seconds): this is safe for any request, since it did not reach
+        the server. If the request arrived, it is not retried, because
+        operations such as issuing or deleting must not be repeated.
 
-        La sesión no guarda cookies: cada solicitud se autentica con el hash
-        y no depende de las anteriores.
+        The session does not store cookies: each request is authenticated
+        with the hash and does not depend on the previous ones.
 
-        :return: Sesión HTTP configurada.
+        :return: Configured HTTP session.
         :rtype: requests.Session
         """
         session = requests.Session()
         session.cookies.set_policy(DefaultCookiePolicy(allowed_domains=[]))
-        # read y other en False: esos errores no se reintentan y se relanzan
-        # tal cual (con 0, urllib3 los envolvería en MaxRetryError y un
-        # timeout de lectura se informaría como error de conexión)
+        # read and other set to False: those errors are not retried and are
+        # re-raised as they are (with 0, urllib3 would wrap them in
+        # MaxRetryError and a read timeout would be reported as a connection
+        # error)
         reintentos = Retry(
             total=self.CONNECT_RETRIES,
             connect=self.CONNECT_RETRIES,
@@ -168,12 +168,12 @@ class ApiClient:
 
     def __validate_hash(self, api_hash: str | None) -> str:
         """
-        Valida y retorna el hash de autenticación.
+        Validate and return the authentication hash.
 
-        :param str api_hash: Hash de autenticación a validar.
-        :return: Hash validado.
+        :param str api_hash: Authentication hash to validate.
+        :return: Validated hash.
         :rtype: str
-        :raises ApiException: Si el hash no es válido o está ausente.
+        :raises ApiException: If the hash is invalid or missing.
         """
         valor = api_hash or getenv('LIBREDTE_HASH')
         if not valor:
@@ -190,14 +190,14 @@ class ApiClient:
 
     def __validate_url(self, url: str | None) -> str:
         """
-        Valida y retorna la URL base para la API.
+        Validate and return the base URL for the API.
 
-        Se quita la '/' final, si la tiene. Si la URL usa HTTP (sin cifrar)
-        y no es de un servidor local, se emite un aviso, ya que el hash del
-        usuario viajaría sin cifrar.
+        The trailing '/' is removed, if present. If the URL uses HTTP
+        (unencrypted) and is not of a local server, a warning is issued,
+        since the user's hash would travel unencrypted.
 
-        :param str url: URL a validar.
-        :return: URL validada.
+        :param str url: URL to validate.
+        :return: Validated URL.
         :rtype: str
         """
         if url:
@@ -220,9 +220,9 @@ class ApiClient:
 
     def __generate_headers(self) -> dict[str, str]:
         """
-        Genera y retorna las cabeceras por defecto para las solicitudes.
+        Generate and return the default headers for the requests.
 
-        :return: Cabeceras por defecto.
+        :return: Default headers.
         :rtype: dict
         """
         return {
@@ -233,42 +233,41 @@ class ApiClient:
 
     def set_ssl(self, ssl_check: bool = True) -> bool:
         """
-        Configura las opciones de SSL para las conexiones HTTP.
+        Set the SSL options for the HTTP connections.
 
-        Este método permite activar o desactivar la verificación del
-        certificado SSL del servidor. Si se activa, las conexiones HTTP
-        verificarán el certificado SSL del servidor; si se desactiva, no lo
-        harán.
+        This method enables or disables the verification of the server's SSL
+        certificate. If enabled, the HTTP connections will verify the
+        server's SSL certificate; if disabled, they will not.
 
-        :param bool ssl_check: Indica si se debe verificar el certificado SSL
-            del host. Por defecto es True.
+        :param bool ssl_check: Whether the SSL certificate of the host must
+            be verified. Default is True.
 
-        :return: El estado actualizado de la verificación del SSL.
+        :return: The updated status of the SSL verification.
         :rtype: bool
 
-        Ejemplo de uso:
-        client.set_ssl(False)  # Desactiva la verificación SSL
+        Usage example:
+        client.set_ssl(False)  # Disables the SSL verification
         """
         self.ssl_check = ssl_check
         return self.ssl_check
 
     def set_contribuyente(self, rut: int | str | None = None) -> int | None:
         """
-        Establece el RUT del contribuyente para las solicitudes de la API.
+        Set the taxpayer's RUT for the API requests.
 
-        Este método permite configurar el RUT del contribuyente que se
-        utilizará en las solicitudes subsiguientes. Si se proporciona un RUT,
-        este se utiliza; de lo contrario, se intenta obtener de la variable
-        de entorno 'LIBREDTE_RUT'.
+        This method sets the RUT of the taxpayer that will be used in the
+        subsequent requests. If a RUT is given, it is used; otherwise, it is
+        taken from the 'LIBREDTE_RUT' environment variable.
 
-        :param rut: RUT del contribuyente a establecer, con o sin dígito
-            verificador. Si es None, se intentará obtener de la variable de
-            entorno 'LIBREDTE_RUT'. Si es '', se quita el contribuyente.
+        :param rut: RUT of the taxpayer to set, with or without check digit.
+            If None, it is taken from the 'LIBREDTE_RUT' environment
+            variable. If '', the taxpayer is removed.
         :type rut: int, str, optional
-        :return: El RUT del contribuyente configurado, o None si no hay.
+        :return: The RUT of the configured taxpayer, or None if there is
+            none.
         :rtype: int
-        :raises ApiException: Si el RUT es inválido o no se puede convertir a
-            entero.
+        :raises ApiException: If the RUT is invalid (see
+            :func:`_parsear_rut`). The configured taxpayer is kept.
         """
         valor = rut if rut is not None else getenv('LIBREDTE_RUT')
         if isinstance(valor, str):
@@ -276,25 +275,24 @@ class ApiClient:
         if valor is None or valor == '':
             self.rut = None
             return self.rut
-        valor = _rut_sin_dv(valor)
         try:
-            self.rut = int(valor)
-        except ValueError as error:
+            self.rut = _parsear_rut(valor)
+        except (TypeError, ValueError) as error:
             msg = f'Valor de RUT inválido: {valor}'
             raise ApiException(msg) from error
         return self.rut
 
     def set_hash(self, api_hash: str | None) -> None:
         """
-        Configura la autenticación HTTP básica usando un hash proporcionado.
+        Set the HTTP basic authentication using a given hash.
 
-        Este método toma un hash, lo valida (o transforma) en un nombre de
-        usuario mediante `__validate_hash` y establece la autenticación HTTP
-        básica para su uso en futuras solicitudes HTTP. La contraseña se
-        establece como un valor predeterminado 'X'.
+        This method takes a hash, validates (or transforms) it into a
+        username through `__validate_hash` and sets the HTTP basic
+        authentication for use in future HTTP requests. The password is set
+        to a default value 'X'.
 
-        :param str api_hash: Un hash que se valida y se usa para configurar el
-            nombre de usuario en la autenticación HTTP básica.
+        :param str api_hash: A hash that is validated and used to set the
+            username in the HTTP basic authentication.
         """
         username = self.__validate_hash(api_hash)
         password = 'X'
@@ -305,26 +303,25 @@ class ApiClient:
         ambiente: int | str | None = None,
     ) -> int | None:
         """
-        Establece el ambiente del SII para las solicitudes de la API.
+        Set the SII environment for the API requests.
 
-        Este método permite configurar el ambiente del Servicio de Impuestos
-        Internos (SII), producción o pruebas, que se utilizará en las
-        solicitudes subsiguientes. El ambiente se puede especificar
-        directamente o ser obtenido de la variable de entorno
-        'LIBREDTE_AMBIENTE'. Los valores válidos son identificadores para
-        producción ('0', 'produccion', 'prod', 'palena') y pruebas ('1',
-        'pruebas', 'test', 'maullin'), sin distinguir mayúsculas.
+        This method sets the environment of the SII (Servicio de Impuestos
+        Internos, the Chilean IRS), production or testing, that will be used
+        in the subsequent requests. The environment can be given directly or
+        taken from the 'LIBREDTE_AMBIENTE' environment variable. The valid
+        values are identifiers for production ('0', 'produccion', 'prod',
+        'palena') and testing ('1', 'pruebas', 'test', 'maullin'),
+        case-insensitive.
 
-        :param ambiente: Identificador del ambiente a establecer. Si es
-            None, se intentará obtener de la variable de entorno
-            'LIBREDTE_AMBIENTE'.
+        :param ambiente: Identifier of the environment to set. If None, it
+            is taken from the 'LIBREDTE_AMBIENTE' environment variable.
         :type ambiente: int, str, optional
-        :return: El ambiente del SII configurado
-            (:attr:`AMBIENTE_SII_PRODUCCION` o :attr:`AMBIENTE_SII_PRUEBAS`),
-            o None si no se configuró.
+        :return: The configured SII environment
+            (:attr:`AMBIENTE_SII_PRODUCCION` or :attr:`AMBIENTE_SII_PRUEBAS`),
+            or None if it was not set.
         :rtype: int
-        :raises ApiException: Si el valor proporcionado para el ambiente es
-            inválido.
+        :raises ApiException: If the value given for the environment is
+            invalid.
         """
         valor = ambiente if ambiente is not None else getenv(
             'LIBREDTE_AMBIENTE',
@@ -348,15 +345,15 @@ class ApiClient:
         headers: Mapping[str, str] | None = None,
     ) -> requests.Response:
         """
-        Realiza una solicitud GET a un recurso de la API de LibreDTE.
+        Make a GET request to a resource of the LibreDTE API.
 
-        :param str resource: Recurso de la API que se desea consumir.
-        :param dict headers: Cabeceras adicionales para la solicitud. Si es
-            None, se usarán las cabeceras por defecto.
-        :return: Objeto de respuesta de la solicitud HTTP.
+        :param str resource: API resource to consume.
+        :param dict headers: Additional headers for the request. If None,
+            the default headers are used.
+        :return: Response object of the HTTP request.
         :rtype: requests.Response
-        :raises ApiException: Lanza una excepción si ocurre un error en la
-            solicitud HTTP, como errores de conexión, timeout o HTTP.
+        :raises ApiException: Raised if an error occurs in the HTTP request,
+            such as connection, timeout or HTTP errors.
         """
         return self.__request('GET', resource, headers=headers)
 
@@ -367,17 +364,17 @@ class ApiClient:
         headers: Mapping[str, str] | None = None,
     ) -> requests.Response:
         """
-        Realiza una solicitud POST a un recurso de la API de LibreDTE.
+        Make a POST request to a resource of the LibreDTE API.
 
-        :param str resource: Recurso de la API que se desea consumir.
-        :param dict, str data: Datos que se enviarán con la solicitud. Si es
-            un diccionario, se codificará como JSON.
-        :param dict headers: Cabeceras adicionales para la solicitud. Si es
-            None, se usarán las cabeceras por defecto.
-        :return: Objeto de respuesta de la solicitud HTTP.
+        :param str resource: API resource to consume.
+        :param dict, str data: Data to send with the request. If it is a
+            dictionary, it is encoded as JSON.
+        :param dict headers: Additional headers for the request. If None,
+            the default headers are used.
+        :return: Response object of the HTTP request.
         :rtype: requests.Response
-        :raises ApiException: Lanza una excepción si ocurre un error en la
-            solicitud HTTP, como errores de conexión, timeout o HTTP.
+        :raises ApiException: Raised if an error occurs in the HTTP request,
+            such as connection, timeout or HTTP errors.
         """
         return self.__request('POST', resource, data, headers)
 
@@ -389,17 +386,16 @@ class ApiClient:
         headers: Mapping[str, str] | None = None,
     ) -> requests.Response:
         """
-        Método privado para realizar solicitudes HTTP.
+        Make an HTTP request (private method).
 
-        :param str method: Método HTTP a utilizar.
-        :param str resource: Recurso de la API a solicitar.
-        :param dict data: Datos a enviar en la solicitud (opcional).
-        :param dict headers: Cabeceras adicionales para la solicitud
-            (opcional).
-        :return: Respuesta de la solicitud.
+        :param str method: HTTP method to use.
+        :param str resource: API resource to request.
+        :param dict data: Data to send in the request (optional).
+        :param dict headers: Additional headers for the request (optional).
+        :return: Response of the request.
         :rtype: requests.Response
-        :raises ApiException: Si los datos no se pueden codificar en JSON o
-            si hay un error de conexión, timeout o HTTP.
+        :raises ApiException: If the data cannot be encoded as JSON or if
+            there is a connection, timeout or HTTP error.
         """
         api_path = f'/api/{resource}'
         full_url = urljoin(self.url + '/', api_path.lstrip('/'))
@@ -419,8 +415,8 @@ class ApiClient:
             try:
                 body = json.dumps(data)
             except (TypeError, ValueError) as error:
-                # TypeError: tipo no serializable; ValueError: referencia
-                # circular o un valor no válido en JSON.
+                # TypeError: non-serializable type; ValueError: circular
+                # reference or a value that is not valid in JSON.
                 msg = f'Error al codificar los datos en JSON: {error}'
                 raise ApiException(msg) from error
         try:
@@ -432,13 +428,13 @@ class ApiClient:
                 auth=self.http_auth,
                 verify=self.ssl_check,
                 timeout=self.timeout,
-                # Una redirección convertiría un POST en GET y perdería sus
-                # datos: se informa como error (ver
+                # A redirect would turn a POST into a GET and lose its data:
+                # it is reported as an error (see
                 # __check_and_return_response)
                 allow_redirects=False,
             )
-        # Timeout va antes que ConnectionError: ConnectTimeout hereda de ambas
-        # y es un timeout.
+        # Timeout goes before ConnectionError: ConnectTimeout inherits from
+        # both and is a timeout.
         except requests.exceptions.Timeout as error:
             msg = f'Error de timeout: {error}'
             raise ApiException(msg) from error
@@ -456,33 +452,33 @@ class ApiClient:
         params: Mapping[str, str | int],
     ) -> str:
         """
-        Añade o actualiza parámetros en la URL dada.
+        Add or update parameters in the given URL.
 
-        Esta función toma una URL y un diccionario de parámetros, y devuelve
-        una nueva URL con los parámetros añadidos o actualizados. Si un
-        parámetro ya existe en la URL, su valor se actualizará; si no existe,
-        el parámetro se añadirá.
+        This function takes a URL and a dictionary of parameters, and returns
+        a new URL with the parameters added or updated. If a parameter
+        already exists in the URL, its value is updated; if it does not
+        exist, the parameter is added.
 
-        :param str url: La URL original a la que se añadirán los parámetros.
-        :param dict params: Un diccionario de parámetros y valores para
-            añadir a la URL.
-        :return: La URL con los parámetros añadidos o actualizados.
+        :param str url: The original URL to which the parameters are added.
+        :param dict params: A dictionary of parameters and values to add to
+            the URL.
+        :return: The URL with the parameters added or updated.
         :rtype: str
         """
-        # Descomponer la URL en sus componentes
+        # Split the URL into its components
         parsed_url = urlparse(url)
 
-        # Extraer y modificar los parámetros de query
+        # Extract and modify the query parameters
         query_params: dict[str, list[str] | str | int] = {
-            # keep_blank_values: los filtros con valor vacío se mantienen
+            # keep_blank_values: the filters with an empty value are kept
             **parse_qs(parsed_url.query, keep_blank_values=True),
             **params,
         }
 
-        # Reconstruir la query string
+        # Rebuild the query string
         new_query_string = urlencode(query_params, doseq=True)
 
-        # Reconstruir la URL completa
+        # Rebuild the full URL
         return urlunparse(
             (
                 parsed_url.scheme,
@@ -499,13 +495,13 @@ class ApiClient:
         response: requests.Response,
     ) -> requests.Response:
         """
-        Verifica la respuesta de la solicitud HTTP y maneja los errores.
+        Check the response of the HTTP request and handle the errors.
 
-        :param requests.Response response: Objeto de respuesta de requests.
-        :return: Respuesta validada.
+        :param requests.Response response: Response object of requests.
+        :return: Validated response.
         :rtype: requests.Response
-        :raises ApiException: Si la respuesta contiene un error HTTP o una
-            redirección.
+        :raises ApiException: If the response contains an HTTP error or a
+            redirect.
         """
         if (
             self.raise_for_status
@@ -537,14 +533,14 @@ class ApiClient:
         response: requests.Response,
     ) -> tuple[str, dict[str, object] | None]:
         """
-        Obtiene el mensaje y los datos de una respuesta HTTP con error.
+        Get the message and the data of an HTTP response with an error.
 
-        El mensaje es el cuerpo de la respuesta si es un texto JSON, o su
-        campo 'message' si es un objeto JSON. Si es un objeto JSON, también
-        se entrega completo, como parámetros del error.
+        The message is the body of the response if it is a JSON string, or
+        its 'message' field if it is a JSON object. If it is a JSON object,
+        it is also returned in full, as the parameters of the error.
 
-        :param requests.Response response: Respuesta HTTP con error.
-        :return: Mensaje de error y objeto JSON de la respuesta (o None).
+        :param requests.Response response: HTTP response with an error.
+        :return: Error message and JSON object of the response (or None).
         :rtype: tuple
         """
         try:
@@ -566,63 +562,94 @@ class ApiClient:
         rut: int | str | None = None,
     ) -> str:
         """
-        Crea un enlace a un recurso específico en la plataforma de LibreDTE.
+        Create a link to a specific resource on the LibreDTE platform.
 
-        :param str resource: Recurso al que se desea acceder en la plataforma
-            de LibreDTE.
-        :param int rut: RUT del contribuyente en LibreDTE con el que se
-            quiere usar el recurso. Si es None, se usará el RUT almacenado en
-            la clase.
-        :return: URL formada para acceder al recurso especificado.
+        :param str resource: Resource to access on the LibreDTE platform.
+        :param int rut: RUT of the taxpayer in LibreDTE with which the
+            resource is to be used, with or without check digit. If None,
+            the RUT stored in the class is used; any other value (even '' or
+            0) must be a valid RUT.
+        :return: URL built to access the specified resource.
         :rtype: str
-        :raises ApiException: Si el RUT es inválido o está ausente.
+        :raises ApiException: If the RUT is invalid or missing.
 
         .. note::
-            Si el recurso codificado en base64 contiene '/', LibreDTE lo
-            recibe truncado: su router separa la ruta por '/' antes de
-            decodificarla.
+            If the base64-encoded resource contains '/', LibreDTE receives
+            it truncated: its router splits the path by '/' before decoding
+            it.
         """
-        valor = rut or self.rut
+        # Only None uses the client's RUT: an explicit '' or 0 is an error,
+        # not the client's taxpayer
+        valor = rut if rut is not None else self.rut
         msg = f'Valor de RUT inválido: {valor}'
         if valor is None:
             raise ApiException(msg)
         try:
-            rut_numero = int(_rut_sin_dv(valor))
-        except ValueError as error:
+            rut_numero = _parsear_rut(valor)
+        except (TypeError, ValueError) as error:
             raise ApiException(msg) from error
         link = f'{self.url}/dte/contribuyentes/seleccionar/{rut_numero}'
         if resource:
             resource_base64 = base64.b64encode(
                 resource.encode('utf-8'),
             ).decode('utf-8')
-            # '+' se escapa: el servidor lo decodificaría como espacio
+            # '+' is escaped: the server would decode it as a space
             link = f'{link}/{quote(resource_base64, safe="")}'
         return link
 
 
-def _rut_sin_dv(rut: int | str) -> int | str:
-    """
-    Quita los puntos y el dígito verificador de un RUT en texto con DV.
+# Valid check digits of a RUT (the result of modulo 11: 0-9, or K for 10)
+_DV_VALIDOS = '0123456789K'
 
-    :param rut: RUT, por ejemplo 76192083 o '76.192.083-9'.
-    :type rut: int, str
-    :return: RUT sin dígito verificador (sin convertir a entero).
-    :rtype: int, str
+
+def _parsear_rut(rut: int | str) -> int:
     """
-    if isinstance(rut, str) and '-' in rut:
-        return rut.replace('.', '').split('-')[0]
-    return rut
+    Parse a RUT and return its number, without check digit.
+
+    The RUT can be a positive integer (not a bool, although bool is a
+    subclass of int), or a text with or without dots and with or without
+    check digit: '76192083', '76.192.083' or '76.192.083-9'. If it has a
+    check digit, it must be a single character, 0-9 or K (in either case),
+    after the only '-'. The check digit's format is validated, not whether
+    it matches the number.
+
+    :param rut: RUT to parse.
+    :type rut: int, str
+    :return: Number of the RUT, without check digit.
+    :rtype: int
+    :raises TypeError: If the RUT is a bool.
+    :raises ValueError: If the RUT is not valid.
+    """
+    if isinstance(rut, bool):
+        msg = 'El RUT no puede ser un booleano.'
+        raise TypeError(msg)
+    if isinstance(rut, int):
+        numero = rut
+    else:
+        texto = rut.strip().replace('.', '')
+        numero_texto, guion, digito = texto.partition('-')
+        if guion and (len(digito) != 1 or digito.upper() not in _DV_VALIDOS):
+            msg = f'Dígito verificador inválido: {digito!r}'
+            raise ValueError(msg)
+        if not numero_texto.isdecimal():
+            msg = f'El número del RUT no es válido: {numero_texto!r}'
+            raise ValueError(msg)
+        numero = int(numero_texto)
+    if numero <= 0:
+        msg = f'El número del RUT debe ser positivo: {numero}'
+        raise ValueError(msg)
+    return numero
 
 
 def _is_dict(value: object) -> TypeIs[dict[str, object]]:
     """
-    Verifica si el valor es un diccionario (un objeto JSON).
+    Check whether the value is a dictionary (a JSON object).
 
-    A diferencia de ``isinstance(value, dict)``, informa a los chequeadores
-    de tipos que las llaves son textos, como en un objeto JSON.
+    Unlike ``isinstance(value, dict)``, it tells the type checkers that the
+    keys are strings, as in a JSON object.
 
-    :param object value: Valor a verificar.
-    :return: Si el valor es un diccionario.
+    :param object value: Value to check.
+    :return: Whether the value is a dictionary.
     :rtype: bool
     """
     return isinstance(value, dict)
@@ -631,12 +658,12 @@ def _is_dict(value: object) -> TypeIs[dict[str, object]]:
 class ApiException(Exception):
 
     """
-    Excepción personalizada para errores en el cliente de la API.
+    Custom exception for errors in the API client.
 
-    :param str message: Mensaje de error.
-    :param int code: Código de error (opcional).
-    :param dict params: Parámetros adicionales del error (opcional). En los
-        errores HTTP es el objeto JSON de la respuesta, si lo hay.
+    :param str message: Error message.
+    :param int code: Error code (optional).
+    :param dict params: Additional parameters of the error (optional). In
+        HTTP errors it is the JSON object of the response, if any.
     """
 
     def __init__(
@@ -646,11 +673,11 @@ class ApiException(Exception):
         params: Mapping[str, object] | None = None,
     ) -> None:
         """
-        Inicializa la excepción con su mensaje, código y parámetros.
+        Initialize the exception with its message, code and parameters.
 
-        :param str message: Mensaje de error.
-        :param int code: Código de error (opcional).
-        :param dict params: Parámetros adicionales del error (opcional).
+        :param str message: Error message.
+        :param int code: Error code (optional).
+        :param dict params: Additional parameters of the error (optional).
         """
         self.message = message
         self.code = code
@@ -659,20 +686,20 @@ class ApiException(Exception):
 
     def __str__(self) -> str:
         """
-        Devuelve una representación en cadena del error.
+        Return a string representation of the error.
 
-        La representación entrega un contexto claro del problema ocurrido:
-        incluye el prefijo "[LibreDTE]", seguido del código de error si está
-        presente, y el mensaje de error.
+        The representation gives a clear context of the problem: it includes
+        the "[LibreDTE]" prefix, followed by the error code if present, and
+        the error message.
 
-        Si se especifica un código de error, el formato será:
+        If an error code is given, the format is:
         "[LibreDTE] Error {code}: {message}"
 
-        Si no se especifica un código de error, el formato será:
+        If no error code is given, the format is:
         "[LibreDTE] {message}"
 
-        :return: Una cadena que representa el error de una manera clara y
-            concisa.
+        :return: A string that represents the error in a clear and concise
+            way.
         """
         if self.code is not None:
             return f'[LibreDTE] Error {self.code}: {self.message}'
@@ -682,17 +709,17 @@ class ApiException(Exception):
 class ApiBase:
 
     """
-    Clase base para las clases que consumen la API (wrappers).
+    Base class for the classes that consume the API (wrappers).
 
-    :param str api_hash: Hash de autenticación del usuario. Si es None, se
-        intentará obtener de la variable de entorno LIBREDTE_HASH.
-    :param str api_url: URL base del servicio de LibreDTE. Si es None, se
-        intentará obtener de la variable de entorno LIBREDTE_URL o se usará
-        la URL por defecto.
-    :param str api_version: Versión de la API a utilizar. Por defecto, se usa
-        una versión predefinida.
-    :param bool api_raise_for_status: Si se debe lanzar una excepción
-        automáticamente para respuestas de error HTTP. Por defecto es True.
+    :param str api_hash: Authentication hash of the user. If None, it is
+        taken from the LIBREDTE_HASH environment variable.
+    :param str api_url: Base URL of the LibreDTE service. If None, it is
+        taken from the LIBREDTE_URL environment variable, or the default URL
+        is used.
+    :param str api_version: Version of the API to use. By default, a
+        predefined version is used.
+    :param bool api_raise_for_status: Whether to raise an exception
+        automatically for HTTP error responses. Default is True.
     """
 
     def __init__(
@@ -706,15 +733,15 @@ class ApiBase:
         ),
     ) -> None:
         """
-        Inicializa el cliente de la API que usan los wrappers.
+        Initialize the API client used by the wrappers.
 
-        :param str api_hash: Hash de autenticación del usuario.
-        :param str api_url: URL base del servicio de LibreDTE.
-        :param str api_version: Versión de la API a utilizar.
-        :param bool api_raise_for_status: Si se debe lanzar una excepción
-            automáticamente para respuestas de error HTTP.
-        :param api_timeout: Tiempo máximo de espera de las solicitudes, en
-            segundos (ver :class:`ApiClient`).
+        :param str api_hash: Authentication hash of the user.
+        :param str api_url: Base URL of the LibreDTE service.
+        :param str api_version: Version of the API to use.
+        :param bool api_raise_for_status: Whether to raise an exception
+            automatically for HTTP error responses.
+        :param api_timeout: Maximum waiting time of the requests, in seconds
+            (see :class:`ApiClient`).
         :type api_timeout: float, tuple, optional
         """
         self.client = ApiClient(
@@ -728,19 +755,20 @@ class ApiBase:
     @staticmethod
     def _ruta(recurso: str, *valores: str | int) -> str:
         """
-        Arma la ruta de un recurso de la API, con sus valores escapados.
+        Build the path of an API resource, with its values escaped.
 
-        Cada valor (RUT, tipo de DTE, folio, código) se escapa para que no
-        cambie la ruta: por ejemplo, un '+' de un código base64 llegaría al
-        servidor como espacio.
+        Each value (RUT, DTE type, folio, code) is escaped so that it does
+        not change the path: for example, a '+' of a base64 code would reach
+        the server as a space.
 
-        :param str recurso: Ruta fija del recurso, por ejemplo
+        :param str recurso: Fixed path of the resource, for example
             '/dte/dte_emitidos/info'.
-        :param valores: Valores que se agregan a la ruta.
-        :return: Ruta del recurso con sus valores.
+        :param valores: Values that are added to the path.
+        :return: Path of the resource with its values.
         :rtype: str
-        :raises ApiException: Si un valor está vacío, es '.' o '..', o
-            contiene '/', ya que llevaría la solicitud a otro recurso.
+        :raises ApiException: If a value is empty, is '.' or '..', or
+            contains '/', since it would take the request to another
+            resource.
         """
         segmentos = [recurso]
         for valor in valores:
@@ -754,13 +782,13 @@ class ApiBase:
     @staticmethod
     def _query(filtros: Mapping[str, object] | None) -> str:
         """
-        Codifica los filtros como parámetros de la URL (query string).
+        Encode the filters as URL parameters (query string).
 
-        Los booleanos se envían como 1 y 0: la API (PHP) interpreta el texto
-        "False" como verdadero.
+        Booleans are sent as 1 and 0: the API (PHP) interprets the string
+        "False" as true.
 
-        :param dict filtros: Filtros a codificar, o None.
-        :return: Parámetros codificados, o '' si no hay filtros.
+        :param dict filtros: Filters to encode, or None.
+        :return: Encoded parameters, or '' if there are no filters.
         :rtype: str
         """
         if filtros is None:

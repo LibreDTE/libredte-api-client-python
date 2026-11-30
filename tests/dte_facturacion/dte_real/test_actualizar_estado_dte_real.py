@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Pruebas de la actualización del estado de un DTE real."""
+"""Tests of the update of the status of a real DTE."""
 
 from tests.dte_facturacion.abstract_dte_facturacion import (
     AbstractDteFacturacion,
@@ -27,13 +27,13 @@ from tests.respuestas import leer_objeto
 
 class TestActualizarEstadoDteReal(AbstractDteFacturacion):
 
-    """Clase de pruebas para actualizar el estado de un DTE emitido (real)."""
+    """Test class to update the status of an issued (real) DTE."""
 
     def test_actualizar_estado_dte_real(self) -> None:
         """
-        La actualización entrega el estado de revisión del DTE en el SII.
+        The update returns the review status of the DTE in the SII.
 
-        IMPORTANTE: El DTE debe haber sido enviado al SII (tener Track ID).
+        IMPORTANT: The DTE must have been sent to the SII (have a Track ID).
         """
         documento = self._primer_dte_emitido()
         estado = leer_objeto(

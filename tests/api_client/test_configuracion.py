@@ -1,24 +1,24 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
 """
-Pruebas de la configuración del contribuyente y del ambiente, sin red.
+Tests of the taxpayer and environment configuration, without network.
 
     python tests/run.py api_client.test_configuracion
 """
@@ -35,10 +35,10 @@ URL = 'https://libredte.invalid'
 
 class TestConfiguracion(unittest.TestCase):
 
-    """RUT del contribuyente y ambiente del SII."""
+    """RUT of the taxpayer and SII environment."""
 
     def setUp(self) -> None:
-        """Prepara un cliente con LIBREDTE_RUT definido en el entorno."""
+        """Prepare a client with LIBREDTE_RUT set in the environment."""
         entorno = patch.dict(
             os.environ,
             {'LIBREDTE_RUT': '76192083-9'},
@@ -49,22 +49,52 @@ class TestConfiguracion(unittest.TestCase):
         self.client = ApiClient(HASH, URL)
 
     def test_contribuyente_desde_el_entorno(self) -> None:
-        """Sin RUT, se usa el de LIBREDTE_RUT, sin dígito verificador."""
+        """Without a RUT, LIBREDTE_RUT is used, without the check digit."""
         self.assertEqual(self.client.rut, 76192083)
         self.assertEqual(self.client.set_contribuyente(None), 76192083)
 
     def test_contribuyente_vacio_lo_quita(self) -> None:
-        """Con '' se quita el contribuyente, aunque esté LIBREDTE_RUT."""
+        """With '' the taxpayer is removed, even if LIBREDTE_RUT is set."""
         self.assertIsNone(self.client.set_contribuyente(''))
         self.assertIsNone(self.client.rut)
 
     def test_contribuyente_invalido(self) -> None:
-        """Un RUT que no es número es un error."""
-        with self.assertRaises(ApiException):
-            self.client.set_contribuyente('abc')
+        """An invalid RUT is an error and keeps the configured taxpayer."""
+        invalidos: tuple[int | str, ...] = (
+            'abc',
+            True,
+            False,
+            0,
+            -76192083,
+            '-76192083',
+            '76192083-',
+            '1-2-3',
+            '76192083-X',
+            '76192083-10',
+        )
+        for rut in invalidos:
+            with self.subTest(rut=rut), self.assertRaises(ApiException):
+                self.client.set_contribuyente(rut)
+            self.assertEqual(self.client.rut, 76192083)
+
+    def test_contribuyente_formatos_validos(self) -> None:
+        """Accept the RUT with or without dots and check digit (0-9 or K)."""
+        validos: tuple[int | str, ...] = (
+            76192083,
+            '76192083',
+            ' 76192083 ',
+            '76.192.083',
+            '76192083-9',
+            '76.192.083-9',
+            '76192083-k',
+            '76192083-K',
+        )
+        for rut in validos:
+            with self.subTest(rut=rut):
+                self.assertEqual(self.client.set_contribuyente(rut), 76192083)
 
     def test_ambiente_sin_distinguir_mayusculas(self) -> None:
-        """'Produccion' o ' TEST ' son válidos, como en minúsculas."""
+        """'Produccion' or ' TEST ' are valid, as in lowercase."""
         casos = {
             'Produccion': ApiClient.AMBIENTE_SII_PRODUCCION,
             'PALENA': ApiClient.AMBIENTE_SII_PRODUCCION,
@@ -79,7 +109,7 @@ class TestConfiguracion(unittest.TestCase):
                 )
 
     def test_ambiente_invalido(self) -> None:
-        """Un ambiente desconocido es un error."""
+        """An unknown environment is an error."""
         with self.assertRaises(ApiException):
             self.client.set_ambiente_sii('desarrollo')
 

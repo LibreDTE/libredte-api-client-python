@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Pruebas de la descarga del PDF de un DTE real."""
+"""Tests of the download of the PDF of a real DTE."""
 
 import os
 
@@ -28,16 +28,16 @@ from tests.dte_facturacion.abstract_dte_facturacion import (
 
 class TestDescargarPdfDteReal(AbstractDteFacturacion):
 
-    """Clase de pruebas para descargar un PDF de un DTE real."""
+    """Test class to download a PDF of a real DTE."""
 
     def _guardar(self, carpeta: str, nombre: str, contenido: bytes) -> str:
         """
-        Guarda un archivo descargado en tests/archivos/dte_facturacion.
+        Save a downloaded file in tests/archivos/dte_facturacion.
 
-        :param str carpeta: Subcarpeta del archivo.
-        :param str nombre: Nombre del archivo.
-        :param bytes contenido: Contenido del archivo.
-        :return: Ruta del archivo guardado.
+        :param str carpeta: Subfolder of the file.
+        :param str nombre: Name of the file.
+        :param bytes contenido: Content of the file.
+        :return: Path of the saved file.
         """
         tests_dir = os.path.dirname(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -55,7 +55,7 @@ class TestDescargarPdfDteReal(AbstractDteFacturacion):
         return filename
 
     def test_descargar_pdf_dte_real(self) -> None:
-        """El PDF del DTE real es un archivo PDF."""
+        """The PDF of the real DTE is a PDF file."""
         documento = self._primer_dte_emitido()
         response = self.dte.get_pdf_dte_real(
             documento['dte'],

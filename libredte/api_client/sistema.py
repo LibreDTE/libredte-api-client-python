@@ -1,23 +1,23 @@
 #
-# LibreDTE: Cliente de API en Python.
+# LibreDTE: Python API Client.
 # Copyright (C) LibreDTE <https://www.libredte.cl>
 #
-# Este programa es software libre: usted puede redistribuirlo y/o modificarlo
-# bajo los términos de la GNU Lesser General Public License (LGPL) publicada
-# por la Fundación para el Software Libre, ya sea la versión 3 de la Licencia,
-# o (a su elección) cualquier versión posterior de la misma.
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
 #
-# Este programa se distribuye con la esperanza de que sea útil, pero SIN
-# GARANTÍA ALGUNA; ni siquiera la garantía implícita MERCANTIL o de APTITUD
-# PARA UN PROPÓSITO DETERMINADO. Consulte los detalles de la GNU Lesser General
-# Public License (LGPL) para obtener una información más detallada.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+# License for more details.
 #
-# Debería haber recibido una copia de la GNU Lesser General Public License
-# (LGPL) junto a este programa. En caso contrario, consulte
-# <http://www.gnu.org/licenses/lgpl.html>.
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program. If not, see
+# <https://www.gnu.org/licenses/lgpl.html>.
 #
 
-"""Wrapper de los recursos del sistema de la API de LibreDTE."""
+"""Wrapper for the system resources of the LibreDTE API."""
 
 import requests
 
@@ -27,10 +27,10 @@ from . import ApiBase
 class Moneda(ApiBase):
 
     """
-    Clase para interactuar con los endpoints de moneda de la API.
+    Class to interact with the currency endpoints of the API.
 
-    Proporciona métodos para realizar operaciones relacionadas con monedas,
-    como obtener tasas de cambio de moneda para fechas específicas.
+    Provides methods for currency-related operations, such as getting
+    currency exchange rates for specific dates.
     """
 
     def get_moneda_cambios(
@@ -39,19 +39,18 @@ class Moneda(ApiBase):
         day: str | None = None,
     ) -> requests.Response:
         """
-        Obtiene la tasa de cambio de USD a otra moneda en una fecha.
+        Get the exchange rate from USD to another currency on a date.
 
-        Este método realiza una solicitud GET para obtener la tasa de cambio
-        desde USD hacia la moneda especificada por el usuario para una fecha
-        dada. Es útil para consultas de conversiones de moneda históricas o
-        actuales.
+        This method makes a GET request to get the exchange rate from USD
+        to the currency specified by the user on a given date. It is useful
+        for historical or current currency conversion queries.
 
-        :param str to: Código de la moneda destino a la cual se desea
-            convertir USD.
-        :param str day: Fecha de la consulta de la tasa de cambio
-            (AAAA-MM-DD). Si es None, la API usa la fecha de hoy.
-        :return: Respuesta JSON con la tasa de cambio desde USD a la moneda
-            especificada en la fecha indicada.
+        :param str to: Code of the target currency to which USD is to be
+            converted.
+        :param str day: Date of the exchange rate query (YYYY-MM-DD). If
+            None, the API uses today's date.
+        :return: JSON response with the exchange rate from USD to the
+            specified currency on the given date.
         """
         recurso = '/sistema/general/moneda_cambios/tasa/USD'
         if day is None:

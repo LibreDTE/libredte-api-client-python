@@ -98,8 +98,8 @@ exclude = ["tests", "tests.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-# py.typed: marca el paquete como tipado (PEP 561), para que los proyectos
-# que lo usan vean sus tipos
+# py.typed: marks the package as typed (PEP 561), so the projects that use
+# it see its types
 libredte = ["py.typed"]
 
 [tool.ruff]
