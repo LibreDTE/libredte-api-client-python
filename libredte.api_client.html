@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html class="writer-html5" lang="es" data-content_root="./">
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>libredte.api_client package &mdash; documentación de LibreDTE: Cliente de API en Python - 5.0.2</title>
+  <title>libredte.api_client package &mdash; LibreDTE: Python API Client 5.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
 
@@ -15,13 +15,12 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=e666549d"></script>
+        <script src="_static/documentation_options.js?v=5df4c8d1"></script>
         <script src="_static/doctools.js?v=888ff710"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="_static/translations.js?v=efdbd0b9"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Índice" href="genindex.html" />
-    <link rel="search" title="Búsqueda" href="search.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
     <link rel="prev" title="libredte package" href="libredte.html" /> 
 </head>
 
@@ -34,22 +33,22 @@
           
           
           <a href="index.html" class="icon icon-home">
-            LibreDTE: Cliente de API en Python
+            LibreDTE: Python API Client
           </a>
               <div class="version">
                 5.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference internal" href="gettingstarted.index.html">Empezando</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dev.index.html">Desarrollo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstarted.index.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dev.index.html">Development</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
@@ -72,7 +71,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">LibreDTE: Cliente de API en Python</a>
+          <a href="index.html">LibreDTE: Python API Client</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -84,7 +83,7 @@
           <li class="breadcrumb-item"><a href="libredte.html">libredte package</a></li>
       <li class="breadcrumb-item active">libredte.api_client package</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="_sources/libredte.api_client.rst.txt" rel="nofollow"> Ver código fuente de la página</a>
+            <a href="_sources/libredte.api_client.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -99,32 +98,31 @@
 </section>
 <section id="module-libredte.api_client.cobros">
 <span id="libredte-api-client-cobros-module"></span><h2>libredte.api_client.cobros module<a class="headerlink" href="#module-libredte.api_client.cobros" title="Link to this heading"></a></h2>
-<p>Wrapper de los recursos de cobros de la API de LibreDTE.</p>
+<p>Wrapper for the charge resources of the LibreDTE API.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="libredte.api_client.cobros.Cobros">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">libredte.api_client.cobros.</span></span><span class="sig-name descname"><span class="pre">Cobros</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_hash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_raise_for_status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(10,</span> <span class="pre">300)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libredte.api_client.cobros.Cobros" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#libredte.api_client.ApiBase" title="libredte.api_client.ApiBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiBase</span></code></a></p>
-<p>Clase para interactuar con los endpoints de cobros de la API.</p>
-<p>Proporciona métodos para realizar operaciones relacionadas con cobros,
-como obtener información sobre cobros específicos y realizar pagos de
-cobros.</p>
+<p>Class to interact with the charge endpoints of the API.</p>
+<p>Provides methods for charge-related operations, such as getting
+information about specific charges and paying charges.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.cobros.Cobros.get_cobro_dte_real">
 <span class="sig-name descname"><span class="pre">get_cobro_dte_real</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.cobros.Cobros.get_cobro_dte_real" title="Link to this definition"></a></dt>
-<dd><p>Obtiene la información de cobro asociada a un DTE real específico.</p>
-<p>Envía una solicitud GET para buscar información de cobro basada en
-un DTE real, dado el tipo de DTE, el folio del DTE, y el RUT del
-emisor.</p>
+<dd><p>Get the charge information associated with a specific real DTE.</p>
+<p>Sends a GET request to look up charge information based on a real
+(issued) DTE, given the DTE type, the DTE folio and the issuer’s
+RUT.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE real.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE real.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor del DTE real.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – Type of the real DTE.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – Folio of the real DTE.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer of the real DTE.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información de cobro del DTE real.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the charge information of the real DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -132,21 +130,23 @@ emisor.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.cobros.Cobros.get_cobro_dte_temporal">
 <span class="sig-name descname"><span class="pre">get_cobro_dte_temporal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.cobros.Cobros.get_cobro_dte_temporal" title="Link to this definition"></a></dt>
-<dd><p>Obtiene la información de cobro asociada a un DTE temporal.</p>
-<p>Realiza una solicitud GET para buscar información de cobro basada
-en un DTE temporal, dado el RUT del receptor, el tipo de DTE, el
-código del DTE temporal, y el RUT del emisor.</p>
+<dd><p>Get the charge information associated with a temporary DTE.</p>
+<p>Makes a GET request to look up charge information based on a
+temporary DTE, given the recipient’s RUT, the DTE type, the code of
+the temporary DTE and the issuer’s RUT.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor asociado al DTE temporal.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE temporal.</p></li>
-<li><p><strong>codigo</strong> (<em>str</em>) – Código único del DTE temporal.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor del DTE temporal.</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient associated with the
+temporary DTE.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – Type of the temporary DTE.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – Unique code of the temporary DTE.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer of the temporary DTE.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información de cobro del DTE temporal.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the charge information of the temporary
+DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -154,21 +154,20 @@ código del DTE temporal, y el RUT del emisor.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.cobros.Cobros.get_cobro_info">
 <span class="sig-name descname"><span class="pre">get_cobro_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.cobros.Cobros.get_cobro_info" title="Link to this definition"></a></dt>
-<dd><p>Obtiene información detallada de un cobro específico.</p>
-<p>Realiza una solicitud GET para recuperar detalles completos sobre un
-cobro, identificado por su código y el RUT del emisor. Esta
-información puede incluir detalles del estado del cobro, montos,
-fechas relevantes, entre otros datos específicos del cobro
-consultado.</p>
+<dd><p>Get detailed information about a specific charge.</p>
+<p>Makes a GET request to retrieve full details about a charge,
+identified by its code and the issuer’s RUT. This information may
+include details such as the charge status, amounts and relevant
+dates, among other data specific to the queried charge.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>codigo</strong> (<em>str</em>) – Código único que identifica el cobro.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor asociado al cobro.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – Unique code that identifies the charge.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer associated with the charge.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información detallada del cobro.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the detailed information of the charge.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -176,18 +175,18 @@ consultado.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.cobros.Cobros.get_cobros">
 <span class="sig-name descname"><span class="pre">get_cobros</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.cobros.Cobros.get_cobros" title="Link to this definition"></a></dt>
-<dd><p>Obtiene la información de varios cobros.</p>
-<p>Realiza una solicitud POST para buscar información sobre múltiples
-cobros dado el identificador del emisor y filtros de los cobros.</p>
+<dd><p>Get the information of several charges.</p>
+<p>Makes a POST request to look up information about multiple charges
+given the issuer’s identifier and the charge filters.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>emisor</strong> (<em>str</em>) – Identificador del emisor de los cobros.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Datos de filtrado de cobros.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – Identifier of the issuer of the charges.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Charge filtering data.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información del cobro.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the charge information.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -195,20 +194,19 @@ cobros dado el identificador del emisor y filtros de los cobros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.cobros.Cobros.pagar_cobro">
 <span class="sig-name descname"><span class="pre">pagar_cobro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pagar_cobro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.cobros.Cobros.pagar_cobro" title="Link to this definition"></a></dt>
-<dd><p>Realiza el pago de un cobro.</p>
-<p>Envía una solicitud POST para efectuar el pago de un cobro
-específico, identificado por su código y el emisor, utilizando los
-datos proporcionados para el pago.</p>
+<dd><p>Pay a charge.</p>
+<p>Sends a POST request to pay a specific charge, identified by its
+code and the issuer, using the data provided for the payment.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>codigo</strong> (<em>str</em>) – Código que identifica el cobro a pagar.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – Identificador del emisor del cobro.</p></li>
-<li><p><strong>pagar_cobro</strong> (<em>dict</em>) – Datos del pago a realizar.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – Code that identifies the charge to pay.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – Identifier of the issuer of the charge.</p></li>
+<li><p><strong>pagar_cobro</strong> (<em>dict</em>) – Data of the payment to make.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON del resultado del pago del cobro.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the result of the charge payment.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -218,27 +216,27 @@ datos proporcionados para el pago.</p>
 </section>
 <section id="module-libredte.api_client.contribuyentes">
 <span id="libredte-api-client-contribuyentes-module"></span><h2>libredte.api_client.contribuyentes module<a class="headerlink" href="#module-libredte.api_client.contribuyentes" title="Link to this heading"></a></h2>
-<p>Wrapper de los recursos de contribuyentes de la API de LibreDTE.</p>
+<p>Wrapper for the taxpayer resources of the LibreDTE API.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="libredte.api_client.contribuyentes.Contribuyentes">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">libredte.api_client.contribuyentes.</span></span><span class="sig-name descname"><span class="pre">Contribuyentes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_hash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_raise_for_status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(10,</span> <span class="pre">300)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libredte.api_client.contribuyentes.Contribuyentes" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#libredte.api_client.ApiBase" title="libredte.api_client.ApiBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiBase</span></code></a></p>
-<p>Clase para interactuar con los endpoints de contribuyentes de la API.</p>
-<p>Ofrece métodos para obtener información de contribuyentes específicos,
-basándose en su RUT.</p>
+<p>Class to interact with the taxpayer endpoints of the API.</p>
+<p>Provides methods to get information about specific taxpayers, based on
+their RUT.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.contribuyentes.Contribuyentes.get_contribuyente">
 <span class="sig-name descname"><span class="pre">get_contribuyente</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rut</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.contribuyentes.Contribuyentes.get_contribuyente" title="Link to this definition"></a></dt>
-<dd><p>Obtiene la información de un contribuyente específico.</p>
-<p>Realiza una solicitud GET para buscar información sobre un
-contribuyente dado su RUT. Esta información puede incluir datos como
-el nombre del contribuyente, dirección, y otros detalles relevantes.</p>
+<dd><p>Get the information of a specific taxpayer.</p>
+<p>Makes a GET request to look up information about a taxpayer given
+their RUT. This information may include data such as the taxpayer’s
+name, address and other relevant details.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>rut</strong> (<em>str</em>) – RUT del contribuyente a buscar.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rut</strong> (<em>str</em>) – RUT of the taxpayer to look up.</p>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información del contribuyente.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the taxpayer’s information.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -248,32 +246,32 @@ el nombre del contribuyente, dirección, y otros detalles relevantes.</p>
 </section>
 <section id="module-libredte.api_client.dte">
 <span id="libredte-api-client-dte-module"></span><h2>libredte.api_client.dte module<a class="headerlink" href="#module-libredte.api_client.dte" title="Link to this heading"></a></h2>
-<p>Wrapper de los recursos de DTE de la API de LibreDTE.</p>
+<p>Wrapper for the DTE resources of the LibreDTE API.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">libredte.api_client.dte.</span></span><span class="sig-name descname"><span class="pre">Dte</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_hash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_raise_for_status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(10,</span> <span class="pre">300)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libredte.api_client.dte.Dte" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#libredte.api_client.ApiBase" title="libredte.api_client.ApiBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiBase</span></code></a></p>
-<p>Clase para interactuar con los endpoints de DTE de la API.</p>
-<p>Esta clase hereda de ApiBase y proporciona métodos específicos para
-operaciones relacionadas con DTE: emitir y generar DTEs, tanto temporales
-como reales, buscarlos, descargar su PDF y XML, y enviarlos por correo
-electrónico.</p>
+<p>Class to interact with the DTE endpoints of the API.</p>
+<p>This class inherits from ApiBase and provides specific methods for
+DTE-related operations: issuing and generating DTEs, both temporary and
+real, searching for them, downloading their PDF and XML, and sending them
+by email.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.delete_dte_temporal">
 <span class="sig-name descname"><span class="pre">delete_dte_temporal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.delete_dte_temporal" title="Link to this definition"></a></dt>
-<dd><p>Elimina un DTE temporal específico.</p>
+<dd><p>Delete a specific temporary DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>codigo</strong> (<em>str</em>) – Código del DTE temporal.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – Code of the temporary DTE.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con un boolean que retorna verdadero si se
-eliminó el DTE temporal.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with a boolean that is true if the temporary
+DTE was deleted.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -281,20 +279,20 @@ eliminó el DTE temporal.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.dte_emitidos_actualizar_estado">
 <span class="sig-name descname"><span class="pre">dte_emitidos_actualizar_estado</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.dte_emitidos_actualizar_estado" title="Link to this definition"></a></dt>
-<dd><p>Actualiza el estado de un DTE emitido.</p>
+<dd><p>Update the status of an issued DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la actualización de
-estado (opcional).</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – DTE folio.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the status update
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con el resultado de la actualización del
-estado del DTE.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the result of the DTE status
+update.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -302,14 +300,14 @@ estado del DTE.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.dte_emitidos_consultar">
 <span class="sig-name descname"><span class="pre">dte_emitidos_consultar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.dte_emitidos_consultar" title="Link to this definition"></a></dt>
-<dd><p>Consulta los DTEs emitidos utilizando filtros de búsqueda.</p>
+<dd><p>Query the issued DTEs using search filters.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>filtros</strong> (<em>dict</em>) – Filtros de búsqueda para aplicar en la consulta.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filtros</strong> (<em>dict</em>) – Search filters to apply in the query.</p>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con los DTEs emitidos que coinciden con los
-filtros.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the issued DTEs that match the
+filters.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -317,19 +315,19 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.dte_emitidos_ted">
 <span class="sig-name descname"><span class="pre">dte_emitidos_ted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.dte_emitidos_ted" title="Link to this definition"></a></dt>
-<dd><p>Obtiene el TED (Timbre Electrónico de DTE) de un DTE emitido.</p>
+<dd><p>Get the TED (DTE electronic stamp) of an issued DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – DTE folio.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta con el TED del DTE solicitado.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response with the TED of the requested DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -337,18 +335,18 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.dte_real_enviar_email">
 <span class="sig-name descname"><span class="pre">dte_real_enviar_email</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.dte_real_enviar_email" title="Link to this definition"></a></dt>
-<dd><p>Envía por correo electrónico un DTE real.</p>
+<dd><p>Send a real DTE by email.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>data_email</strong> (<em>dict</em>) – Datos del correo electrónico a enviar.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – DTE folio.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>data_email</strong> (<em>dict</em>) – Data of the email to send.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON del resultado del envío.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the result of the sending.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -356,19 +354,19 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.dte_temporal_enviar_email">
 <span class="sig-name descname"><span class="pre">dte_temporal_enviar_email</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.dte_temporal_enviar_email" title="Link to this definition"></a></dt>
-<dd><p>Envía por correo electrónico un DTE temporal.</p>
+<dd><p>Send a temporary DTE by email.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>codigo</strong> (<em>str</em>) – Código del DTE temporal.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>data_email</strong> (<em>dict</em>) – Datos del correo electrónico a enviar.</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – Code of the temporary DTE.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>data_email</strong> (<em>dict</em>) – Data of the email to send.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON del resultado del envío.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the result of the sending.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -376,17 +374,17 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.emitir_dte_real">
 <span class="sig-name descname"><span class="pre">emitir_dte_real</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte_real</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.emitir_dte_real" title="Link to this definition"></a></dt>
-<dd><p>Genera un DTE real a partir de los datos de un DTE temporal.</p>
+<dd><p>Generate a real DTE from the data of a temporary DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte_real</strong> (<em>dict</em>) – Datos del DTE real a generar.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>dte_real</strong> (<em>dict</em>) – Data of the real DTE to generate.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON del DTE real generado.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the generated real DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -394,17 +392,17 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.emitir_dte_temporal">
 <span class="sig-name descname"><span class="pre">emitir_dte_temporal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte_temporal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.emitir_dte_temporal" title="Link to this definition"></a></dt>
-<dd><p>Realiza la emisión de un DTE temporal.</p>
+<dd><p>Issue a temporary DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte_temporal</strong> (<em>dict</em>) – Datos del DTE temporal a emitir.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>dte_temporal</strong> (<em>dict</em>) – Data of the temporary DTE to issue.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON del DTE temporal emitido.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the issued temporary DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -412,17 +410,17 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_dte_emitidos">
 <span class="sig-name descname"><span class="pre">get_dte_emitidos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_dte_emitidos" title="Link to this definition"></a></dt>
-<dd><p>Busca DTEs emitidos por un emisor usando filtros de búsqueda.</p>
+<dd><p>Search the DTEs issued by an issuer using search filters.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Filtros de búsqueda para aplicar.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Search filters to apply.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con los DTEs emitidos que coinciden con los
-filtros.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the issued DTEs that match the
+filters.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -430,19 +428,19 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_dte_real">
 <span class="sig-name descname"><span class="pre">get_dte_real</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_dte_real" title="Link to this definition"></a></dt>
-<dd><p>Obtiene información de un DTE real específico.</p>
+<dd><p>Get information about a specific real DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – DTE folio.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información del DTE real.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the information of the real DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -450,20 +448,20 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_dte_recibido">
 <span class="sig-name descname"><span class="pre">get_dte_recibido</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_dte_recibido" title="Link to this definition"></a></dt>
-<dd><p>Obtiene información de un DTE recibido específico.</p>
+<dd><p>Get information about a specific received DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE recibido.</p></li>
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – Folio of the received DTE.</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información del DTE recibido.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the information of the received DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -471,16 +469,16 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_dte_recibidos">
 <span class="sig-name descname"><span class="pre">get_dte_recibidos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_dte_recibidos" title="Link to this definition"></a></dt>
-<dd><p>Obtiene un listado de DTEs recibidos.</p>
+<dd><p>Get a list of received DTEs.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Filtros de búsqueda para aplicar.</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Search filters to apply.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la lista del DTEs recibidos.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the list of received DTEs.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -488,20 +486,20 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_dte_temporal">
 <span class="sig-name descname"><span class="pre">get_dte_temporal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_dte_temporal" title="Link to this definition"></a></dt>
-<dd><p>Obtiene información de un DTE temporal específico.</p>
+<dd><p>Get information about a specific temporary DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>codigo</strong> (<em>str</em>) – Código del DTE temporal.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – Code of the temporary DTE.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la información del DTE temporal.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the information of the temporary DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -509,16 +507,16 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_dte_temporales">
 <span class="sig-name descname"><span class="pre">get_dte_temporales</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_dte_temporales" title="Link to this definition"></a></dt>
-<dd><p>Obtiene un listado de DTEs temporales.</p>
+<dd><p>Get a list of temporary DTEs.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Filtros de búsqueda para aplicar.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Search filters to apply.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la lista del DTEs temporales.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the list of temporary DTEs.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -526,19 +524,19 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_pdf_dte_real">
 <span class="sig-name descname"><span class="pre">get_pdf_dte_real</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_pdf_dte_real" title="Link to this definition"></a></dt>
-<dd><p>Obtiene el PDF de un DTE real específico.</p>
+<dd><p>Get the PDF of a specific real DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – DTE folio.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta con el PDF del DTE real.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response with the PDF of the real DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -546,20 +544,20 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_pdf_dte_temporal">
 <span class="sig-name descname"><span class="pre">get_pdf_dte_temporal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_pdf_dte_temporal" title="Link to this definition"></a></dt>
-<dd><p>Obtiene el PDF de un DTE temporal específico.</p>
+<dd><p>Get the PDF of a specific temporary DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>codigo</strong> (<em>str</em>) – Código del DTE.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>filtros</strong> (<em>dict</em>) – Parámetros adicionales para la consulta
-(opcional).</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – DTE code.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>filtros</strong> (<em>dict</em>) – Additional parameters for the query
+(optional).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta con el PDF del DTE temporal.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response with the PDF of the temporary DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -567,17 +565,17 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_xml_dte_real">
 <span class="sig-name descname"><span class="pre">get_xml_dte_real</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_xml_dte_real" title="Link to this definition"></a></dt>
-<dd><p>Obtiene un XML de un DTE emitido.</p>
+<dd><p>Get the XML of an issued DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE emitido.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – Folio of the issued DTE.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta codificada en base64 con el XML del DTE emitido.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Base64-encoded response with the XML of the issued DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -585,18 +583,18 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_xml_dte_recibido">
 <span class="sig-name descname"><span class="pre">get_xml_dte_recibido</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_xml_dte_recibido" title="Link to this definition"></a></dt>
-<dd><p>Obtiene un XML de un DTE recibido.</p>
+<dd><p>Get the XML of a received DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>folio</strong> (<em>str</em>) – Folio del DTE recibido.</p></li>
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>folio</strong> (<em>str</em>) – Folio of the received DTE.</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta codificada en base64 con el XML del DTE recibido.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Base64-encoded response with the XML of the received DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -604,18 +602,18 @@ filtros.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.dte.Dte.get_xml_dte_temporal">
 <span class="sig-name descname"><span class="pre">get_xml_dte_temporal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">receptor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dte</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codigo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emisor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.dte.Dte.get_xml_dte_temporal" title="Link to this definition"></a></dt>
-<dd><p>Obtiene un XML de un DTE temporal.</p>
+<dd><p>Get the XML of a temporary DTE.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>receptor</strong> (<em>str</em>) – RUT del receptor.</p></li>
-<li><p><strong>dte</strong> (<em>str</em>) – Tipo de DTE.</p></li>
-<li><p><strong>codigo</strong> (<em>str</em>) – Código del DTE temporal.</p></li>
-<li><p><strong>emisor</strong> (<em>str</em>) – RUT del emisor.</p></li>
+<li><p><strong>receptor</strong> (<em>str</em>) – RUT of the recipient.</p></li>
+<li><p><strong>dte</strong> (<em>str</em>) – DTE type.</p></li>
+<li><p><strong>codigo</strong> (<em>str</em>) – Code of the temporary DTE.</p></li>
+<li><p><strong>emisor</strong> (<em>str</em>) – RUT of the issuer.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta codificada en base64 con el XML del DTE temporal.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Base64-encoded response with the XML of the temporary DTE.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -625,34 +623,33 @@ filtros.</p>
 </section>
 <section id="module-libredte.api_client.sistema">
 <span id="libredte-api-client-sistema-module"></span><h2>libredte.api_client.sistema module<a class="headerlink" href="#module-libredte.api_client.sistema" title="Link to this heading"></a></h2>
-<p>Wrapper de los recursos del sistema de la API de LibreDTE.</p>
+<p>Wrapper for the system resources of the LibreDTE API.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="libredte.api_client.sistema.Moneda">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">libredte.api_client.sistema.</span></span><span class="sig-name descname"><span class="pre">Moneda</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_hash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_raise_for_status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(10,</span> <span class="pre">300)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libredte.api_client.sistema.Moneda" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#libredte.api_client.ApiBase" title="libredte.api_client.ApiBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiBase</span></code></a></p>
-<p>Clase para interactuar con los endpoints de moneda de la API.</p>
-<p>Proporciona métodos para realizar operaciones relacionadas con monedas,
-como obtener tasas de cambio de moneda para fechas específicas.</p>
+<p>Class to interact with the currency endpoints of the API.</p>
+<p>Provides methods for currency-related operations, such as getting
+currency exchange rates for specific dates.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.sistema.Moneda.get_moneda_cambios">
 <span class="sig-name descname"><span class="pre">get_moneda_cambios</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.sistema.Moneda.get_moneda_cambios" title="Link to this definition"></a></dt>
-<dd><p>Obtiene la tasa de cambio de USD a otra moneda en una fecha.</p>
-<p>Este método realiza una solicitud GET para obtener la tasa de cambio
-desde USD hacia la moneda especificada por el usuario para una fecha
-dada. Es útil para consultas de conversiones de moneda históricas o
-actuales.</p>
+<dd><p>Get the exchange rate from USD to another currency on a date.</p>
+<p>This method makes a GET request to get the exchange rate from USD
+to the currency specified by the user on a given date. It is useful
+for historical or current currency conversion queries.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>to</strong> (<em>str</em>) – Código de la moneda destino a la cual se desea
-convertir USD.</p></li>
-<li><p><strong>day</strong> (<em>str</em>) – Fecha de la consulta de la tasa de cambio
-(AAAA-MM-DD). Si es None, la API usa la fecha de hoy.</p></li>
+<li><p><strong>to</strong> (<em>str</em>) – Code of the target currency to which USD is to be
+converted.</p></li>
+<li><p><strong>day</strong> (<em>str</em>) – Date of the exchange rate query (YYYY-MM-DD). If
+None, the API uses today’s date.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Respuesta JSON con la tasa de cambio desde USD a la moneda
-especificada en la fecha indicada.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON response with the exchange rate from USD to the
+specified currency on the given date.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -662,26 +659,26 @@ especificada en la fecha indicada.</p>
 </section>
 <section id="module-libredte.api_client">
 <span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-libredte.api_client" title="Link to this heading"></a></h2>
-<p>Cliente de la API de LibreDTE.</p>
-<p>Incluye el cliente HTTP (<a class="reference internal" href="#libredte.api_client.ApiClient" title="libredte.api_client.ApiClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiClient</span></code></a>), la excepción de la API
-(<a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiException</span></code></a>) y la clase base de los wrappers (<a class="reference internal" href="#libredte.api_client.ApiBase" title="libredte.api_client.ApiBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiBase</span></code></a>).</p>
+<p>LibreDTE API client.</p>
+<p>Includes the HTTP client (<a class="reference internal" href="#libredte.api_client.ApiClient" title="libredte.api_client.ApiClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiClient</span></code></a>), the API exception
+(<a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiException</span></code></a>) and the base class of the wrappers (<a class="reference internal" href="#libredte.api_client.ApiBase" title="libredte.api_client.ApiBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiBase</span></code></a>).</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="libredte.api_client.ApiBase">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">libredte.api_client.</span></span><span class="sig-name descname"><span class="pre">ApiBase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_hash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_raise_for_status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(10,</span> <span class="pre">300)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libredte.api_client.ApiBase" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Clase base para las clases que consumen la API (wrappers).</p>
+<p>Base class for the classes that consume the API (wrappers).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>api_hash</strong> (<em>str</em>) – Hash de autenticación del usuario. Si es None, se
-intentará obtener de la variable de entorno LIBREDTE_HASH.</p></li>
-<li><p><strong>api_url</strong> (<em>str</em>) – URL base del servicio de LibreDTE. Si es None, se
-intentará obtener de la variable de entorno LIBREDTE_URL o se usará
-la URL por defecto.</p></li>
-<li><p><strong>api_version</strong> (<em>str</em>) – Versión de la API a utilizar. Por defecto, se usa
-una versión predefinida.</p></li>
-<li><p><strong>api_raise_for_status</strong> (<em>bool</em>) – Si se debe lanzar una excepción
-automáticamente para respuestas de error HTTP. Por defecto es True.</p></li>
+<li><p><strong>api_hash</strong> (<em>str</em>) – Authentication hash of the user. If None, it is
+taken from the LIBREDTE_HASH environment variable.</p></li>
+<li><p><strong>api_url</strong> (<em>str</em>) – Base URL of the LibreDTE service. If None, it is
+taken from the LIBREDTE_URL environment variable, or the default URL
+is used.</p></li>
+<li><p><strong>api_version</strong> (<em>str</em>) – Version of the API to use. By default, a
+predefined version is used.</p></li>
+<li><p><strong>api_raise_for_status</strong> (<em>bool</em>) – Whether to raise an exception
+automatically for HTTP error responses. Default is True.</p></li>
 </ul>
 </dd>
 </dl>
@@ -691,25 +688,25 @@ automáticamente para respuestas de error HTTP. Por defecto es True.</p></li>
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">libredte.api_client.</span></span><span class="sig-name descname"><span class="pre">ApiClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_hash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raise_for_status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(10,</span> <span class="pre">300)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libredte.api_client.ApiClient" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Cliente API para integrarse con LibreDTE.</p>
-<p>Esta clase proporciona funcionalidades para interactuar con los servicios
-web de LibreDTE, permitiendo realizar operaciones GET y POST, y crear
-enlaces a recursos de LibreDTE.</p>
+<p>API client to integrate with LibreDTE.</p>
+<p>This class provides functionality to interact with the LibreDTE web
+services, allowing GET and POST operations and creating links to
+LibreDTE resources.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>url</strong> (<em>str</em>) – URL base del servicio de LibreDTE.</p></li>
-<li><p><strong>http_auth</strong> (<em>requests.auth.HTTPBasicAuth</em>) – Autenticación para las
-solicitudes HTTP.</p></li>
-<li><p><strong>ssl_check</strong> (<em>bool</em>) – Indica si se debe verificar el certificado SSL del
-host.</p></li>
-<li><p><strong>rut</strong> (<em>int</em>) – RUT del contribuyente en LibreDTE, o None si no se
-configuró.</p></li>
-<li><p><strong>ambiente_sii</strong> (<em>int</em>) – Ambiente del SII (producción o pruebas), o None
-si no se configuró.</p></li>
-<li><p><strong>timeout</strong> – Tiempo máximo de espera de las solicitudes, en segundos.</p></li>
-<li><p><strong>session</strong> (<em>requests.Session</em>) – Sesión HTTP de las solicitudes (reutiliza
-las conexiones y reintenta si no logra conectarse).</p></li>
+<li><p><strong>url</strong> (<em>str</em>) – Base URL of the LibreDTE service.</p></li>
+<li><p><strong>http_auth</strong> (<em>requests.auth.HTTPBasicAuth</em>) – Authentication for the HTTP
+requests.</p></li>
+<li><p><strong>ssl_check</strong> (<em>bool</em>) – Whether the SSL certificate of the host must be
+verified.</p></li>
+<li><p><strong>rut</strong> (<em>int</em>) – RUT of the taxpayer in LibreDTE, or None if it was not
+set.</p></li>
+<li><p><strong>ambiente_sii</strong> (<em>int</em>) – SII environment (production or testing), or None
+if it was not set.</p></li>
+<li><p><strong>timeout</strong> – Maximum waiting time of the requests, in seconds.</p></li>
+<li><p><strong>session</strong> (<em>requests.Session</em>) – HTTP session of the requests (it reuses
+the connections and retries if it cannot connect).</p></li>
 </ul>
 </dd>
 </dl>
@@ -741,56 +738,56 @@ las conexiones y reintenta si no logra conectarse).</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient.create_link">
 <span class="sig-name descname"><span class="pre">create_link</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rut</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#libredte.api_client.ApiClient.create_link" title="Link to this definition"></a></dt>
-<dd><p>Crea un enlace a un recurso específico en la plataforma de LibreDTE.</p>
+<dd><p>Create a link to a specific resource on the LibreDTE platform.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>resource</strong> (<em>str</em>) – Recurso al que se desea acceder en la plataforma
-de LibreDTE.</p></li>
-<li><p><strong>rut</strong> (<em>int</em>) – RUT del contribuyente en LibreDTE con el que se
-quiere usar el recurso. Si es None, se usará el RUT almacenado en
-la clase.</p></li>
+<li><p><strong>resource</strong> (<em>str</em>) – Resource to access on the LibreDTE platform.</p></li>
+<li><p><strong>rut</strong> (<em>int</em>) – RUT of the taxpayer in LibreDTE with which the
+resource is to be used, with or without check digit. If None,
+the RUT stored in the class is used; any other value (even ‘’ or
+0) must be a valid RUT.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>URL formada para acceder al recurso especificado.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>URL built to access the specified resource.</p>
 </dd>
-<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
-<dt class="field-even">Muestra<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – Si el RUT es inválido o está ausente.</p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – If the RUT is invalid or missing.</p>
 </dd>
 </dl>
 <div class="admonition note">
-<p class="admonition-title">Nota</p>
-<p>Si el recurso codificado en base64 contiene “/”, LibreDTE lo
-recibe truncado: su router separa la ruta por “/” antes de
-decodificarla.</p>
+<p class="admonition-title">Note</p>
+<p>If the base64-encoded resource contains ‘/’, LibreDTE receives
+it truncated: its router splits the path by ‘/’ before decoding
+it.</p>
 </div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient.get">
 <span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.ApiClient.get" title="Link to this definition"></a></dt>
-<dd><p>Realiza una solicitud GET a un recurso de la API de LibreDTE.</p>
+<dd><p>Make a GET request to a resource of the LibreDTE API.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>resource</strong> (<em>str</em>) – Recurso de la API que se desea consumir.</p></li>
-<li><p><strong>headers</strong> (<em>dict</em>) – Cabeceras adicionales para la solicitud. Si es
-None, se usarán las cabeceras por defecto.</p></li>
+<li><p><strong>resource</strong> (<em>str</em>) – API resource to consume.</p></li>
+<li><p><strong>headers</strong> (<em>dict</em>) – Additional headers for the request. If None,
+the default headers are used.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Objeto de respuesta de la solicitud HTTP.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response object of the HTTP request.</p>
 </dd>
-<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>requests.Response</p>
 </dd>
-<dt class="field-even">Muestra<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – Lanza una excepción si ocurre un error en la
-solicitud HTTP, como errores de conexión, timeout o HTTP.</p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – Raised if an error occurs in the HTTP request,
+such as connection, timeout or HTTP errors.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -803,26 +800,26 @@ solicitud HTTP, como errores de conexión, timeout o HTTP.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient.post">
 <span class="sig-name descname"><span class="pre">post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Response</span></span></span><a class="headerlink" href="#libredte.api_client.ApiClient.post" title="Link to this definition"></a></dt>
-<dd><p>Realiza una solicitud POST a un recurso de la API de LibreDTE.</p>
+<dd><p>Make a POST request to a resource of the LibreDTE API.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>resource</strong> (<em>str</em>) – Recurso de la API que se desea consumir.</p></li>
-<li><p><strong>data</strong> (<em>dict</em><em>, </em><em>str</em>) – Datos que se enviarán con la solicitud. Si es
-un diccionario, se codificará como JSON.</p></li>
-<li><p><strong>headers</strong> (<em>dict</em>) – Cabeceras adicionales para la solicitud. Si es
-None, se usarán las cabeceras por defecto.</p></li>
+<li><p><strong>resource</strong> (<em>str</em>) – API resource to consume.</p></li>
+<li><p><strong>data</strong> (<em>dict</em><em>, </em><em>str</em>) – Data to send with the request. If it is a
+dictionary, it is encoded as JSON.</p></li>
+<li><p><strong>headers</strong> (<em>dict</em>) – Additional headers for the request. If None,
+the default headers are used.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Objeto de respuesta de la solicitud HTTP.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response object of the HTTP request.</p>
 </dd>
-<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>requests.Response</p>
 </dd>
-<dt class="field-even">Muestra<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – Lanza una excepción si ocurre un error en la
-solicitud HTTP, como errores de conexión, timeout o HTTP.</p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – Raised if an error occurs in the HTTP request,
+such as connection, timeout or HTTP errors.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -840,31 +837,30 @@ solicitud HTTP, como errores de conexión, timeout o HTTP.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient.set_ambiente_sii">
 <span class="sig-name descname"><span class="pre">set_ambiente_sii</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ambiente</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#libredte.api_client.ApiClient.set_ambiente_sii" title="Link to this definition"></a></dt>
-<dd><p>Establece el ambiente del SII para las solicitudes de la API.</p>
-<p>Este método permite configurar el ambiente del Servicio de Impuestos
-Internos (SII), producción o pruebas, que se utilizará en las
-solicitudes subsiguientes. El ambiente se puede especificar
-directamente o ser obtenido de la variable de entorno
-“LIBREDTE_AMBIENTE”. Los valores válidos son identificadores para
-producción (“0”, “produccion”, “prod”, “palena”) y pruebas (“1”,
-“pruebas”, “test”, “maullin”), sin distinguir mayúsculas.</p>
+<dd><p>Set the SII environment for the API requests.</p>
+<p>This method sets the environment of the SII (Servicio de Impuestos
+Internos, the Chilean IRS), production or testing, that will be used
+in the subsequent requests. The environment can be given directly or
+taken from the ‘LIBREDTE_AMBIENTE’ environment variable. The valid
+values are identifiers for production (‘0’, ‘produccion’, ‘prod’,
+‘palena’) and testing (‘1’, ‘pruebas’, ‘test’, ‘maullin’),
+case-insensitive.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ambiente</strong> (<em>int</em><em>, </em><em>str</em><em>, </em><em>optional</em>) – Identificador del ambiente a establecer. Si es
-None, se intentará obtener de la variable de entorno
-“LIBREDTE_AMBIENTE”.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ambiente</strong> (<em>int</em><em>, </em><em>str</em><em>, </em><em>optional</em>) – Identifier of the environment to set. If None, it
+is taken from the ‘LIBREDTE_AMBIENTE’ environment variable.</p>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>El ambiente del SII configurado
-(<a class="reference internal" href="#libredte.api_client.ApiClient.AMBIENTE_SII_PRODUCCION" title="libredte.api_client.ApiClient.AMBIENTE_SII_PRODUCCION"><code class="xref py py-attr docutils literal notranslate"><span class="pre">AMBIENTE_SII_PRODUCCION</span></code></a> o <a class="reference internal" href="#libredte.api_client.ApiClient.AMBIENTE_SII_PRUEBAS" title="libredte.api_client.ApiClient.AMBIENTE_SII_PRUEBAS"><code class="xref py py-attr docutils literal notranslate"><span class="pre">AMBIENTE_SII_PRUEBAS</span></code></a>),
-o None si no se configuró.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The configured SII environment
+(<a class="reference internal" href="#libredte.api_client.ApiClient.AMBIENTE_SII_PRODUCCION" title="libredte.api_client.ApiClient.AMBIENTE_SII_PRODUCCION"><code class="xref py py-attr docutils literal notranslate"><span class="pre">AMBIENTE_SII_PRODUCCION</span></code></a> or <a class="reference internal" href="#libredte.api_client.ApiClient.AMBIENTE_SII_PRUEBAS" title="libredte.api_client.ApiClient.AMBIENTE_SII_PRUEBAS"><code class="xref py py-attr docutils literal notranslate"><span class="pre">AMBIENTE_SII_PRUEBAS</span></code></a>),
+or None if it was not set.</p>
 </dd>
-<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
 </dd>
-<dt class="field-even">Muestra<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – Si el valor proporcionado para el ambiente es
-inválido.</p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – If the value given for the environment is
+invalid.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -872,26 +868,26 @@ inválido.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient.set_contribuyente">
 <span class="sig-name descname"><span class="pre">set_contribuyente</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rut</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#libredte.api_client.ApiClient.set_contribuyente" title="Link to this definition"></a></dt>
-<dd><p>Establece el RUT del contribuyente para las solicitudes de la API.</p>
-<p>Este método permite configurar el RUT del contribuyente que se
-utilizará en las solicitudes subsiguientes. Si se proporciona un RUT,
-este se utiliza; de lo contrario, se intenta obtener de la variable
-de entorno “LIBREDTE_RUT”.</p>
+<dd><p>Set the taxpayer’s RUT for the API requests.</p>
+<p>This method sets the RUT of the taxpayer that will be used in the
+subsequent requests. If a RUT is given, it is used; otherwise, it is
+taken from the ‘LIBREDTE_RUT’ environment variable.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>rut</strong> (<em>int</em><em>, </em><em>str</em><em>, </em><em>optional</em>) – RUT del contribuyente a establecer, con o sin dígito
-verificador. Si es None, se intentará obtener de la variable de
-entorno “LIBREDTE_RUT”. Si es “”, se quita el contribuyente.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rut</strong> (<em>int</em><em>, </em><em>str</em><em>, </em><em>optional</em>) – RUT of the taxpayer to set, with or without check digit.
+If None, it is taken from the ‘LIBREDTE_RUT’ environment
+variable. If ‘’, the taxpayer is removed.</p>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>El RUT del contribuyente configurado, o None si no hay.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The RUT of the configured taxpayer, or None if there is
+none.</p>
 </dd>
-<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
 </dd>
-<dt class="field-even">Muestra<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – Si el RUT es inválido o no se puede convertir a
-entero.</p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#libredte.api_client.ApiException" title="libredte.api_client.ApiException"><strong>ApiException</strong></a> – If the RUT is invalid (see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">_parsear_rut()</span></code>). The configured taxpayer is kept.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -899,15 +895,15 @@ entero.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient.set_hash">
 <span class="sig-name descname"><span class="pre">set_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_hash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#libredte.api_client.ApiClient.set_hash" title="Link to this definition"></a></dt>
-<dd><p>Configura la autenticación HTTP básica usando un hash proporcionado.</p>
-<p>Este método toma un hash, lo valida (o transforma) en un nombre de
-usuario mediante <cite>__validate_hash</cite> y establece la autenticación HTTP
-básica para su uso en futuras solicitudes HTTP. La contraseña se
-establece como un valor predeterminado “X”.</p>
+<dd><p>Set the HTTP basic authentication using a given hash.</p>
+<p>This method takes a hash, validates (or transforms) it into a
+username through <cite>__validate_hash</cite> and sets the HTTP basic
+authentication for use in future HTTP requests. The password is set
+to a default value ‘X’.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>api_hash</strong> (<em>str</em>) – Un hash que se valida y se usa para configurar el
-nombre de usuario en la autenticación HTTP básica.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>api_hash</strong> (<em>str</em>) – A hash that is validated and used to set the
+username in the HTTP basic authentication.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -915,25 +911,24 @@ nombre de usuario en la autenticación HTTP básica.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libredte.api_client.ApiClient.set_ssl">
 <span class="sig-name descname"><span class="pre">set_ssl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ssl_check</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#libredte.api_client.ApiClient.set_ssl" title="Link to this definition"></a></dt>
-<dd><p>Configura las opciones de SSL para las conexiones HTTP.</p>
-<p>Este método permite activar o desactivar la verificación del
-certificado SSL del servidor. Si se activa, las conexiones HTTP
-verificarán el certificado SSL del servidor; si se desactiva, no lo
-harán.</p>
+<dd><p>Set the SSL options for the HTTP connections.</p>
+<p>This method enables or disables the verification of the server’s SSL
+certificate. If enabled, the HTTP connections will verify the
+server’s SSL certificate; if disabled, they will not.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ssl_check</strong> (<em>bool</em>) – Indica si se debe verificar el certificado SSL
-del host. Por defecto es True.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ssl_check</strong> (<em>bool</em>) – Whether the SSL certificate of the host must
+be verified. Default is True.</p>
 </dd>
-<dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>El estado actualizado de la verificación del SSL.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The updated status of the SSL verification.</p>
 </dd>
-<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
-<p>Ejemplo de uso:
-client.set_ssl(False)  # Desactiva la verificación SSL</p>
+<p>Usage example:
+client.set_ssl(False)  # Disables the SSL verification</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -947,14 +942,14 @@ client.set_ssl(False)  # Desactiva la verificación SSL</p>
 <dt class="sig sig-object py" id="libredte.api_client.ApiException">
 <em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">libredte.api_client.</span></span><span class="sig-name descname"><span class="pre">ApiException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libredte.api_client.ApiException" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
-<p>Excepción personalizada para errores en el cliente de la API.</p>
+<p>Custom exception for errors in the API client.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>message</strong> (<em>str</em>) – Mensaje de error.</p></li>
-<li><p><strong>code</strong> (<em>int</em>) – Código de error (opcional).</p></li>
-<li><p><strong>params</strong> (<em>dict</em>) – Parámetros adicionales del error (opcional). En los
-errores HTTP es el objeto JSON de la respuesta, si lo hay.</p></li>
+<li><p><strong>message</strong> (<em>str</em>) – Error message.</p></li>
+<li><p><strong>code</strong> (<em>int</em>) – Error code (optional).</p></li>
+<li><p><strong>params</strong> (<em>dict</em>) – Additional parameters of the error (optional). In
+HTTP errors it is the JSON object of the response, if any.</p></li>
 </ul>
 </dd>
 </dl>
@@ -966,19 +961,19 @@ errores HTTP es el objeto JSON de la respuesta, si lo hay.</p></li>
 
            </div>
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pie de página">
-        <a href="libredte.html" class="btn btn-neutral float-left" title="libredte package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Anterior</a>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="libredte.html" class="btn btn-neutral float-left" title="libredte package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Derechos de autor 2024-2026, LibreDTE.</p>
+    <p>&#169; Copyright 2024-2026, LibreDTE.</p>
   </div>
 
-  Compilado con <a href="https://www.sphinx-doc.org/">Sphinx</a> usando un
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
-    proporcionado por <a href="https://readthedocs.org">Read the Docs</a>.
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>

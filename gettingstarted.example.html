@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html class="writer-html5" lang="es" data-content_root="./">
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ejemplo &mdash; documentación de LibreDTE: Cliente de API en Python - 5.0.2</title>
+  <title>Example &mdash; LibreDTE: Python API Client 5.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
 
@@ -15,15 +15,14 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=e666549d"></script>
+        <script src="_static/documentation_options.js?v=5df4c8d1"></script>
         <script src="_static/doctools.js?v=888ff710"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="_static/translations.js?v=efdbd0b9"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Índice" href="genindex.html" />
-    <link rel="search" title="Búsqueda" href="search.html" />
-    <link rel="next" title="Desarrollo" href="dev.index.html" />
-    <link rel="prev" title="Configuración" href="gettingstarted.setup.html" /> 
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Development" href="dev.index.html" />
+    <link rel="prev" title="Configuration" href="gettingstarted.setup.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -35,28 +34,28 @@
           
           
           <a href="index.html" class="icon icon-home">
-            LibreDTE: Cliente de API en Python
+            LibreDTE: Python API Client
           </a>
               <div class="version">
                 5.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="gettingstarted.index.html">Empezando</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="gettingstarted.legal.html">Licencia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gettingstarted.install.html">Instalación y actualización</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gettingstarted.setup.html">Configuración</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Ejemplo</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="gettingstarted.index.html">Getting started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="gettingstarted.legal.html">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstarted.install.html">Installation and upgrade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstarted.setup.html">Configuration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Example</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="dev.index.html">Desarrollo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dev.index.html">Development</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
@@ -69,7 +68,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">LibreDTE: Cliente de API en Python</a>
+          <a href="index.html">LibreDTE: Python API Client</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -77,10 +76,10 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="gettingstarted.index.html">Empezando</a></li>
-      <li class="breadcrumb-item active">Ejemplo</li>
+          <li class="breadcrumb-item"><a href="gettingstarted.index.html">Getting started</a></li>
+      <li class="breadcrumb-item active">Example</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="_sources/gettingstarted.example.rst.txt" rel="nofollow"> Ver código fuente de la página</a>
+            <a href="_sources/gettingstarted.example.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -88,28 +87,28 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="ejemplo">
-<h1>Ejemplo<a class="headerlink" href="#ejemplo" title="Link to this heading"></a></h1>
-<section id="ejemplo-de-generar-un-dte-temporal">
-<h2>Ejemplo de Generar un DTE temporal<a class="headerlink" href="#ejemplo-de-generar-un-dte-temporal" title="Link to this heading"></a></h2>
-<p>Antes de probar, integrar y/o utilizar el cliente de API, necesitas haber definido previamente las variables de entorno.</p>
+  <section id="example">
+<h1>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h1>
+<section id="example-of-generating-a-temporary-dte">
+<h2>Example of generating a temporary DTE<a class="headerlink" href="#example-of-generating-a-temporary-dte" title="Link to this heading"></a></h2>
+<p>Before testing, integrating and/or using the API client, you need to have defined the environment variables beforehand.</p>
 <div class="admonition seealso">
-<p class="admonition-title">Ver también</p>
-<p>Para más información sobre este paso, referirse a la guía en <a class="reference internal" href="gettingstarted.setup.html"><span class="doc">Configuración</span></a>.</p>
+<p class="admonition-title">See also</p>
+<p>For more information about this step, refer to the guide in <a class="reference internal" href="gettingstarted.setup.html"><span class="doc">Configuration</span></a>.</p>
 </div>
-<p>El siguiente es un ejemplo básico de cómo emitir un DTE usando el cliente de API de LibreDTE:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Importación de biblioteca de DTE del API Client, y biblioteca json.</span>
+<p>The following is a basic example of how to issue a DTE using the LibreDTE API client:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import of the API Client DTE library, and the json library.</span>
 <span class="kn">from</span> <span class="nn">libredte.api_client.dte</span> <span class="kn">import</span> <span class="n">Dte</span>
 <span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span>
 <span class="kn">import</span> <span class="nn">json</span>
 
-<span class="c1"># Instanciación de cliente de API</span>
+<span class="c1"># Instantiation of the API client</span>
 <span class="n">dte</span> <span class="o">=</span> <span class="n">Dte</span><span class="p">()</span>
 
-<span class="c1"># RUT del emisor, con DV.</span>
+<span class="c1"># Issuer RUT, with check digit.</span>
 <span class="n">emisor_rut</span> <span class="o">=</span> <span class="s1">&#39;12345678-9&#39;</span>
 
-<span class="c1"># Datos del DTE temporal a crear.</span>
+<span class="c1"># Data of the temporary DTE to create.</span>
 <span class="n">datos</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;Encabezado&#39;</span><span class="p">:</span> <span class="p">{</span>
         <span class="s1">&#39;IdDoc&#39;</span><span class="p">:</span> <span class="p">{</span>
@@ -131,7 +130,7 @@
     <span class="p">},</span>
     <span class="s1">&#39;Detalle&#39;</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="c1">#&#39;IndExe&#39;: 1, # para items exentos</span>
+            <span class="c1">#&#39;IndExe&#39;: 1, # for exempt items</span>
             <span class="s1">&#39;NmbItem&#39;</span><span class="p">:</span> <span class="s1">&#39;Asesoría de LibreDTE&#39;</span><span class="p">,</span>
             <span class="s1">&#39;QtyItem&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
             <span class="s1">&#39;PrcItem&#39;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
@@ -146,23 +145,23 @@
     <span class="p">],</span>
 <span class="p">}</span>
 
-<span class="c1"># Se efectua la solicitud HTTP llamando a un método del API client,</span>
-<span class="c1"># y se guarda la respuesta.</span>
+<span class="c1"># The HTTP request is made by calling a method of the API client,</span>
+<span class="c1"># and the response is stored.</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">dte</span><span class="o">.</span><span class="n">emitir_dte_temporal</span><span class="p">(</span><span class="n">datos</span><span class="p">)</span>
-<span class="c1"># Se transforma el contenido a formato JSON.</span>
+<span class="c1"># The content is converted to JSON format.</span>
 <span class="n">dte_temporal</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">GENERAR DTE TEMP&#39;</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">dte_temporal</span><span class="p">),</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 
-<span class="c1"># Se genera un DTE real utilizando datos del DTE temporal recientemente</span>
-<span class="c1"># generado.</span>
+<span class="c1"># A real DTE is generated using the data of the temporary DTE just</span>
+<span class="c1"># generated.</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">dte</span><span class="o">.</span><span class="n">emitir_dte_real</span><span class="p">(</span><span class="n">dte_temporal</span><span class="p">)</span>
 <span class="n">dte_real</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">GENERAR DTE REAL&#39;</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">dte_real</span><span class="p">),</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition seealso">
-<p class="admonition-title">Ver también</p>
-<p>Para saber más sobre los parámetros posibles y el cómo consumir los servicios de la API, referirse a la <a class="reference external" href="https://developers.libredte.cl/">documentación de LibreDTE.</a></p>
+<p class="admonition-title">See also</p>
+<p>To learn more about the possible parameters and how to consume the API services, refer to the <a class="reference external" href="https://developers.libredte.cl/">LibreDTE documentation.</a></p>
 </div>
 </section>
 </section>
@@ -170,20 +169,20 @@
 
            </div>
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pie de página">
-        <a href="gettingstarted.setup.html" class="btn btn-neutral float-left" title="Configuración" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Anterior</a>
-        <a href="dev.index.html" class="btn btn-neutral float-right" title="Desarrollo" accesskey="n" rel="next">Siguiente <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gettingstarted.setup.html" class="btn btn-neutral float-left" title="Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dev.index.html" class="btn btn-neutral float-right" title="Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Derechos de autor 2024-2026, LibreDTE.</p>
+    <p>&#169; Copyright 2024-2026, LibreDTE.</p>
   </div>
 
-  Compilado con <a href="https://www.sphinx-doc.org/">Sphinx</a> usando un
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
-    proporcionado por <a href="https://readthedocs.org">Read the Docs</a>.
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>

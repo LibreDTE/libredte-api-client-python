@@ -1,11 +1,11 @@
-Instalación y actualización
-===========================
+Installation and upgrade
+========================
 
 .. important::
-  Desde la versión 5 la biblioteca requiere Python 3.14 o superior. Con una
-  versión anterior de Python, PIP instalará la última versión 4.
+  Since version 5 the library requires Python 3.14 or later. With an
+  earlier version of Python, PIP will install the latest version 4.
 
-Instalar usando un entorno virtual y PIP con:
+Install using a virtual environment and PIP with:
 
 .. code:: shell
 
@@ -13,7 +13,7 @@ Instalar usando un entorno virtual y PIP con:
     source venv/bin/activate
     pip install libredte
 
-Actualizar usando PIP con:
+Upgrade using PIP with:
 
 .. code:: shell
 

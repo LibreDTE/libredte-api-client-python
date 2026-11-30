@@ -1,30 +1,30 @@
-Ejemplo
+Example
 ============
 
-Ejemplo de Generar un DTE temporal
-----------------------------------
+Example of generating a temporary DTE
+-------------------------------------
 
-Antes de probar, integrar y/o utilizar el cliente de API, necesitas haber definido previamente las variables de entorno.
+Before testing, integrating and/or using the API client, you need to have defined the environment variables beforehand.
 
 .. seealso::
-    Para más información sobre este paso, referirse a la guía en :doc:`gettingstarted.setup`.
+    For more information about this step, refer to the guide in :doc:`gettingstarted.setup`.
 
-El siguiente es un ejemplo básico de cómo emitir un DTE usando el cliente de API de LibreDTE:
+The following is a basic example of how to issue a DTE using the LibreDTE API client:
 
 .. code:: python
 
-    # Importación de biblioteca de DTE del API Client, y biblioteca json.
+    # Import of the API Client DTE library, and the json library.
     from libredte.api_client.dte import Dte
     from datetime import datetime
     import json
 
-    # Instanciación de cliente de API
+    # Instantiation of the API client
     dte = Dte()
 
-    # RUT del emisor, con DV.
+    # Issuer RUT, with check digit.
     emisor_rut = '12345678-9'
 
-    # Datos del DTE temporal a crear.
+    # Data of the temporary DTE to create.
     datos = {
         'Encabezado': {
             'IdDoc': {
@@ -46,7 +46,7 @@ El siguiente es un ejemplo básico de cómo emitir un DTE usando el cliente de A
         },
         'Detalle': [
             {
-                #'IndExe': 1, # para items exentos
+                #'IndExe': 1, # for exempt items
                 'NmbItem': 'Asesoría de LibreDTE',
                 'QtyItem': 1,
                 'PrcItem': 1000,
@@ -61,18 +61,18 @@ El siguiente es un ejemplo básico de cómo emitir un DTE usando el cliente de A
         ],
     }
 
-    # Se efectua la solicitud HTTP llamando a un método del API client,
-    # y se guarda la respuesta.
+    # The HTTP request is made by calling a method of the API client,
+    # and the response is stored.
     response = dte.emitir_dte_temporal(datos)
-    # Se transforma el contenido a formato JSON.
+    # The content is converted to JSON format.
     dte_temporal = response.json()
     print('\nGENERAR DTE TEMP', json.dumps(dte_temporal),'\n')
 
-    # Se genera un DTE real utilizando datos del DTE temporal recientemente
-    # generado.
+    # A real DTE is generated using the data of the temporary DTE just
+    # generated.
     response = dte.emitir_dte_real(dte_temporal)
     dte_real = response.json()
     print('\nGENERAR DTE REAL', json.dumps(dte_real),'\n')
 
 .. seealso::
-    Para saber más sobre los parámetros posibles y el cómo consumir los servicios de la API, referirse a la `documentación de LibreDTE. <https://developers.libredte.cl/>`_
+    To learn more about the possible parameters and how to consume the API services, refer to the `LibreDTE documentation. <https://developers.libredte.cl/>`_

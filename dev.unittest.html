@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html class="writer-html5" lang="es" data-content_root="./">
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pruebas unitarias &mdash; documentación de LibreDTE: Cliente de API en Python - 5.0.2</title>
+  <title>Unit tests &mdash; LibreDTE: Python API Client 5.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
 
@@ -15,15 +15,14 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=e666549d"></script>
+        <script src="_static/documentation_options.js?v=5df4c8d1"></script>
         <script src="_static/doctools.js?v=888ff710"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="_static/translations.js?v=efdbd0b9"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Índice" href="genindex.html" />
-    <link rel="search" title="Búsqueda" href="search.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="libredte" href="modules.html" />
-    <link rel="prev" title="Desarrollo" href="dev.index.html" /> 
+    <link rel="prev" title="Development" href="dev.index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -35,23 +34,23 @@
           
           
           <a href="index.html" class="icon icon-home">
-            LibreDTE: Cliente de API en Python
+            LibreDTE: Python API Client
           </a>
               <div class="version">
                 5.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="gettingstarted.index.html">Empezando</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="dev.index.html">Desarrollo</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Pruebas unitarias</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstarted.index.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="dev.index.html">Development</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Unit tests</a></li>
 </ul>
 </li>
 </ul>
@@ -66,7 +65,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">LibreDTE: Cliente de API en Python</a>
+          <a href="index.html">LibreDTE: Python API Client</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -74,10 +73,10 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="dev.index.html">Desarrollo</a></li>
-      <li class="breadcrumb-item active">Pruebas unitarias</li>
+          <li class="breadcrumb-item"><a href="dev.index.html">Development</a></li>
+      <li class="breadcrumb-item active">Unit tests</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="_sources/dev.unittest.rst.txt" rel="nofollow"> Ver código fuente de la página</a>
+            <a href="_sources/dev.unittest.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -85,71 +84,77 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="pruebas-unitarias">
-<h1>Pruebas unitarias<a class="headerlink" href="#pruebas-unitarias" title="Link to this heading"></a></h1>
+  <section id="unit-tests">
+<h1>Unit tests<a class="headerlink" href="#unit-tests" title="Link to this heading"></a></h1>
 <div class="admonition important">
-<p class="admonition-title">Importante</p>
-<p>Al ejecutar pruebas, deberás tener configuradas las variables de entorno necesarias en el archivo test.env. Favor de duplicar test.env-dist, cambiar su nombre a test.env y rellenar las variables necesarias.</p>
+<p class="admonition-title">Important</p>
+<p>When running tests, you must have the required environment variables configured in the test.env file. Please duplicate test.env-dist, rename it to test.env and fill in the required variables.</p>
 </div>
-<p>Antes de empezar, debes configurar las siguientes variables de entorno, como mínimo:</p>
+<p>Before starting, you must configure at least the following environment variables:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">LIBREDTE_URL</span><span class="o">=</span><span class="s2">&quot;https://libredte.cl&quot;</span>
 <span class="nv">LIBREDTE_HASH</span><span class="o">=</span><span class="s2">&quot;hash-libredte&quot;</span>
 <span class="nv">LIBREDTE_RUT</span><span class="o">=</span><span class="s2">&quot;66666666-6&quot;</span>
 </pre></div>
 </div>
-<p>Para ejecutar las pruebas unitarias se necesita el entorno de desarrollo, con
-Python 3.14 o superior, la biblioteca y las dependencias de desarrollo
-(grupo <code class="docutils literal notranslate"><span class="pre">dev</span></code> de <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>). El entorno se crea en la carpeta
-<code class="docutils literal notranslate"><span class="pre">venv</span></code> con:</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">LIBREDTE_HASH</span></code> or <code class="docutils literal notranslate"><span class="pre">LIBREDTE_RUT</span></code> is missing, or the configuration is
+invalid (for example, a malformed hash or an invalid <code class="docutils literal notranslate"><span class="pre">LIBREDTE_AMBIENTE</span></code>),
+the integration tests are skipped (they appear as <em>skipped</em>) instead of
+failing. The <code class="docutils literal notranslate"><span class="pre">api_client</span></code> tests run anyway, since they do not use the real
+API.</p>
+<p>Optionally, the <code class="docutils literal notranslate"><span class="pre">TEST_VERBOSE</span></code> environment variable shows the results of
+the tests on screen when set to <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">si</span></code> or <code class="docutils literal notranslate"><span class="pre">yes</span></code>.</p>
+<p>Running the unit tests requires the development environment, with Python
+3.14 or later, the library and the development dependencies (<code class="docutils literal notranslate"><span class="pre">dev</span></code> group
+in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>). The environment is created in the <code class="docutils literal notranslate"><span class="pre">venv</span></code> folder
+with:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>install-dev
 </pre></div>
 </div>
-<p>Para ejecutar todas las pruebas, utilizar el siguiente comando:</p>
+<p>To run all the tests, use the following command:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>tests
 </pre></div>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Advertencia</p>
-<p>Las pruebas usan la API real con el contribuyente configurado: emiten
-DTE temporales y reales (en el ambiente de pruebas del SII), pagan cobros
-y envían correos. Los DTE temporales que emiten se eliminan al terminar
-cada prueba. Para ejecutar solo el conjunto que usa el CI, que no emite
-DTE reales, ni paga cobros, ni envía correos, utilizar
-<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">tests-readonly</span></code>.</p>
+<p class="admonition-title">Warning</p>
+<p>The tests use the real API with the configured taxpayer: they issue
+temporary and real DTE (in the SII testing environment), pay charges
+and send emails. The temporary DTE they issue are deleted at the end of
+each test. To run only the set used by the CI, which does not issue real
+DTE, pay charges or send emails, use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">tests-readonly</span></code>.</p>
 </div>
-<p>O, con el entorno activado (<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">venv/bin/activate</span></code>):</p>
+<p>Or, with the environment activated (<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">venv/bin/activate</span></code>):</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tests/run.py
 </pre></div>
 </div>
-<p>También es posible ejecutar un archivo de pruebas específico, indicando el archivo a utilizar. Ejemplos:</p>
+<p>It is also possible to run a specific test file, indicating the file to use. Examples:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tests/run.py<span class="w"> </span>dte_facturacion.dte_temp.test_emitir_dte_temp
 python3<span class="w"> </span>tests/run.py<span class="w"> </span>pagos_cobros_masivos.test_buscar_cobro_programado
 </pre></div>
 </div>
-<p>Además puedes elegir una única prueba específica, utilizando la ruta completa:</p>
+<p>You can also choose a single specific test, using its full path:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tests/run.py<span class="w"> </span>dte_facturacion.dte_temp.test_emitir_dte_temp.TestEmitirDteTemp.test_emitir_dte_temp
 </pre></div>
 </div>
 <div class="admonition important">
-<p class="admonition-title">Importante</p>
-<p>Las pruebas de <code class="docutils literal notranslate"><span class="pre">dte_facturacion.dte_real</span></code> usan el DTE emitido más
-reciente de los últimos 30 días, y las de
-<code class="docutils literal notranslate"><span class="pre">dte_facturacion.dte_recibidos</span></code> el DTE recibido más reciente. Si no hay,
-esas pruebas se saltan (aparecen como <em>skipped</em>). Las que envían correos
-se saltan si no está configurada la variable de entorno <code class="docutils literal notranslate"><span class="pre">TEST_EMAIL</span></code>.</p>
+<p class="admonition-title">Important</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">dte_facturacion.dte_real</span></code> tests use the most recent DTE issued in
+the last 30 days, and the <code class="docutils literal notranslate"><span class="pre">dte_facturacion.dte_recibidos</span></code> tests the
+most recent received DTE. If there is none, those tests are skipped
+(they appear as <em>skipped</em>). The ones that send emails are skipped if the
+<code class="docutils literal notranslate"><span class="pre">TEST_EMAIL</span></code> environment variable is not configured.</p>
 </div>
-<p>Las pruebas de <code class="docutils literal notranslate"><span class="pre">api_client</span></code> no usan la API real ni requieren las variables
-de entorno: simulan las respuestas de la API o usan un servidor local:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">api_client</span></code> tests do not use the real API nor require the environment
+variables: they simulate the API responses or use a local server:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tests/run.py<span class="w"> </span>api_client.test_configuracion
 python3<span class="w"> </span>tests/run.py<span class="w"> </span>api_client.test_conexion
 python3<span class="w"> </span>tests/run.py<span class="w"> </span>api_client.test_manejo_errores
 python3<span class="w"> </span>tests/run.py<span class="w"> </span>api_client.test_url
 </pre></div>
 </div>
-<section id="revision-de-codigo">
-<h2>Revisión de código<a class="headerlink" href="#revision-de-codigo" title="Link to this heading"></a></h2>
-<p>Antes de enviar cambios, el código debe pasar el linter (Ruff) y los
-chequeos de tipos en modo estricto (MyPy y Pyright):</p>
+<section id="code-review">
+<h2>Code review<a class="headerlink" href="#code-review" title="Link to this heading"></a></h2>
+<p>Before submitting changes, the code must pass the linter (Ruff) and the
+strict-mode type checks (MyPy and Pyright):</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>check
 </pre></div>
 </div>
@@ -159,20 +164,20 @@ chequeos de tipos en modo estricto (MyPy y Pyright):</p>
 
            </div>
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pie de página">
-        <a href="dev.index.html" class="btn btn-neutral float-left" title="Desarrollo" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Anterior</a>
-        <a href="modules.html" class="btn btn-neutral float-right" title="libredte" accesskey="n" rel="next">Siguiente <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dev.index.html" class="btn btn-neutral float-left" title="Development" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="modules.html" class="btn btn-neutral float-right" title="libredte" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Derechos de autor 2024-2026, LibreDTE.</p>
+    <p>&#169; Copyright 2024-2026, LibreDTE.</p>
   </div>
 
-  Compilado con <a href="https://www.sphinx-doc.org/">Sphinx</a> usando un
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
-    proporcionado por <a href="https://readthedocs.org">Read the Docs</a>.
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>
