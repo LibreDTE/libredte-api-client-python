@@ -50,7 +50,7 @@ Homepage = "https://github.com/LibreDTE/libredte-api-client-python"
 # Development tools, not installed with the package: `pip install --group dev`
 dev = [
   # Lint and type checking
-  "mypy==2.4.0",
+  "mypy==2.4.1",
   "pyright==1.1.414",
   "ruff==0.17.6",
   "types-requests==2.32.4.20250913",
@@ -73,7 +73,7 @@ dev = [
   "sphinxcontrib-jquery==4.1",
   "sphinxcontrib-jsmath==1.0.1",
   "sphinxcontrib-qthelp==1.0.6",
-  "sphinxcontrib-serializinghtml==1.1.9",
+  "sphinxcontrib-serializinghtml==2.0.0",
   # Build and upload to PyPI (build, twine)
   "build==1.6.1",
   "id==1.6.1",
@@ -92,7 +92,7 @@ dev = [
   "rfc3986==2.0.0",
   "rich==13.7.0",
   "twine==6.2.0",
-  "zipp==3.19.1",
+  "zipp==4.1.2",
 ]
 
 [tool.setuptools.packages.find]
