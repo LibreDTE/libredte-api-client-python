@@ -3,8 +3,9 @@
 .PHONY: all dist upload install-dev lint typecheck check tests \
 	tests-readonly docs clean
 
-# Python used to create the environment (minimum 3.14, as requires-python).
-PYTHON ?= python3.14
+# Python used to create the environment: the latest version supported. Any
+# version from 3.13 (requires-python) works, e.g. make PYTHON=python3.13.
+PYTHON ?= python3.15
 
 # Named "venv" because [tool.pyright] looks for the environment there.
 VENV = venv
@@ -25,7 +26,7 @@ upload: dist
 # An existing environment is not created again, so its Python is kept.
 $(VENV_READY): pyproject.toml
 	test -x $(VENV)/bin/python || $(PYTHON) -m venv $(VENV)
-	$(VENV)/bin/python -c 'import sys; sys.exit(sys.version_info < (3, 14) and "$(VENV) usa Python %s.%s; se requiere 3.14 o superior: rm -rf $(VENV)" % sys.version_info[:2])'
+	$(VENV)/bin/python -c 'import sys; sys.exit(sys.version_info < (3, 13) and "$(VENV) usa Python %s.%s; se requiere 3.13 o superior: rm -rf $(VENV)" % sys.version_info[:2])'
 	$(VENV)/bin/python -m pip install --upgrade pip
 	$(VENV)/bin/python -m pip install -e .
 	$(VENV)/bin/python -m pip install --group dev

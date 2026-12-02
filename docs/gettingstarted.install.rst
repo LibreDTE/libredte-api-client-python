@@ -2,8 +2,8 @@ Installation and upgrade
 ========================
 
 .. important::
-  Since version 5 the library requires Python 3.14 or later. With an
-  earlier version of Python, PIP will install the latest version 4.
+  The library requires Python 3.13 or later (version 5.0 required 3.14).
+  With an earlier version of Python, PIP will install the latest version 4.
 
 Install using a virtual environment and PIP with:
 

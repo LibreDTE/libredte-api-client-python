@@ -14,10 +14,10 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      - name: Setup Python 3.14
+      - name: Setup Python 3.15
         uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       # make creates the environment (venv) with the Python installed in the
       # previous step
@@ -33,9 +33,16 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    # The versions run one at a time: they all use the same LibreDTE
+    # account, and in parallel one job could delete the temporary DTEs that
+    # another one is checking. A failure in one version does not cancel the
+    # others.
     strategy:
+      fail-fast: false
+      max-parallel: 1
       matrix:
-        python-version: ['3.14']  # Minimum supported version (requires-python)
+        # From the minimum (requires-python) to the latest supported version
+        python-version: ['3.13', '3.14', '3.15']
 
     steps:
       - name: Check out repository code
