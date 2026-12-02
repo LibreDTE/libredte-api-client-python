@@ -22,7 +22,7 @@ Optionally, the ``TEST_VERBOSE`` environment variable shows the results of
 the tests on screen when set to ``1``, ``true``, ``si`` or ``yes``.
 
 Running the unit tests requires the development environment, with Python
-3.14 or later, the library and the development dependencies (``dev`` group
+3.13 or later, the library and the development dependencies (``dev`` group
 in ``pyproject.toml``). The environment is created in the ``venv`` folder
 with:
 
