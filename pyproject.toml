@@ -87,7 +87,7 @@ dev = [
   "packaging==26.3",
   "pkginfo==1.9.6",
   "pyproject_hooks==1.3.3",
-  "readme-renderer==42.0",
+  "readme-renderer==46.0",
   "requests-toolbelt==1.0.0",
   "rfc3986==2.0.0",
   "rich==13.7.0",
